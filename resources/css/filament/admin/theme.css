@@ -1,0 +1,235 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+@source '../../../../app/Livewire/**/*';
+@source '../../../../resources/views/livewire/**/*';
+@source '../../../../resources/views/layouts/**/*';
+@source '../../../../vendor/filament/**/*.blade.php';
+
+@theme {
+    /* Base Colors */
+    --color-primary-50: #F3E8FF;
+    --color-primary-100: #E9D5FF;
+    --color-primary-200: #DDD6FE;
+    --color-primary-300: #C084FC;
+    --color-primary-400: #A855F7;
+    --color-primary-500: #6D28D9;
+    --color-primary-600: #5B21B6;
+    --color-primary-700: #4C1D95;
+    --color-primary-800: #3B0764;
+    --color-primary-900: #2E1065;
+    --color-primary-950: #170831;
+
+    --color-gold-50: #FFF8E7;
+    --color-gold-100: #FEF0C7;
+    --color-gold-200: #FDE08B;
+    --color-gold-300: #FACC15;
+    --color-gold-400: #EAB308;
+    --color-gold-500: #D4AF37;
+    --color-gold-600: #B58E22;
+    --color-gold-700: #854D0E;
+    
+    --color-bg-warm: #FCFBF8;
+    --color-card-bg: #FFFFFF;
+    --color-border-thin: #E8E5DF;
+    
+    --color-text-primary: #1F1B24;
+    --color-text-secondary: #6B7280;
+
+    --font-sans: 'Inter', sans-serif;
+}
+
+@layer base {
+    :root {
+        /* Clamp values for typography (responsive without media queries) */
+        --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.8rem);
+        --text-sm: clamp(0.8rem, 0.75rem + 0.25vw, 0.875rem);
+        --text-base: clamp(0.875rem, 0.8rem + 0.375vw, 1rem);
+        --text-lg: clamp(1rem, 0.9rem + 0.5vw, 1.125rem);
+        --text-xl: clamp(1.125rem, 1rem + 0.625vw, 1.25rem);
+        --text-2xl: clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem);
+        --text-3xl: clamp(1.5rem, 1.3rem + 1vw, 1.875rem);
+        
+        --shadow-modern: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.02);
+        --shadow-modern-hover: 0 12px 24px rgba(109, 40, 217, 0.08), 0 4px 8px rgba(0, 0, 0, 0.04);
+        
+        --radius-soft: 0.75rem;
+    }
+    
+    body {
+        font-family: var(--font-sans);
+        background-color: var(--color-bg-warm);
+        color: var(--color-text-primary);
+    }
+}
+
+@layer components {
+    /* Header / Topbar Solid Color */
+    .fi-topbar {
+        background-color: var(--color-primary-600) !important;
+        background-image: none !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+        box-shadow: 0 4px 20px rgba(91, 33, 182, 0.15) !important;
+    }
+    /* Logo in Topbar */
+    .fi-topbar .fi-logo,
+    .fi-topbar .fi-logo * {
+        color: #ffffff !important;
+    }
+    /* Icons and standard texts in Topbar */
+    .fi-topbar .fi-icon-btn,
+    .fi-topbar .fi-icon-btn *,
+    .fi-topbar .text-gray-500,
+    .fi-topbar .text-gray-400,
+    .fi-topbar .fi-topbar-item-label {
+        color: rgba(255, 255, 255, 0.9) !important;
+    }
+    
+    /* Global Search & Topbar Inputs */
+    .fi-topbar .fi-input-wrp,
+    .fi-global-search .fi-input-wrp {
+        background-color: rgba(0, 0, 0, 0.25) !important;
+        border: 1px solid rgba(255, 255, 255, 0.15) !important;
+        box-shadow: none !important;
+    }
+    .fi-topbar .fi-input-wrp:focus-within,
+    .fi-global-search .fi-input-wrp:focus-within {
+        border-color: var(--color-gold-500) !important;
+        box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.3) !important;
+        background-color: rgba(0, 0, 0, 0.4) !important;
+    }
+    .fi-topbar input,
+    .fi-global-search input {
+        color: #ffffff !important;
+        background-color: transparent !important;
+    }
+    .fi-topbar input::placeholder,
+    .fi-global-search input::placeholder {
+        color: rgba(255, 255, 255, 0.7) !important;
+    }
+    .fi-topbar svg,
+    .fi-global-search svg {
+        color: rgba(255, 255, 255, 0.8);
+    }
+    /* Force topbar standard buttons (like Report a bug) to use Gold Outline instead of becoming invisible */
+    .fi-topbar .fi-btn {
+        background-color: rgba(0, 0, 0, 0.2) !important;
+        border: 1px solid var(--color-gold-500) !important;
+        color: var(--color-gold-400) !important;
+    }
+    .fi-topbar .fi-btn:hover {
+        background-color: var(--color-gold-500) !important;
+        color: #ffffff !important;
+    }
+
+    /* Sidebar */
+    .fi-sidebar {
+        background-color: var(--color-bg-warm) !important;
+        border-right: 1px solid var(--color-border-thin) !important;
+    }
+    .fi-sidebar-item-active > button,
+    .fi-sidebar-item-active > a {
+        background-color: var(--color-primary-50) !important;
+        color: var(--color-primary-600) !important;
+        border-radius: var(--radius-soft) !important;
+        transition: all 0.2s ease-in-out;
+    }
+    .fi-sidebar-item-active svg {
+        color: var(--color-gold-500) !important;
+    }
+    .fi-sidebar-item:hover:not(.fi-sidebar-item-active) > button,
+    .fi-sidebar-item:hover:not(.fi-sidebar-item-active) > a {
+        background-color: rgba(243, 232, 255, 0.5) !important;
+        border-radius: var(--radius-soft) !important;
+    }
+
+    /* Cards & Layout */
+    .fi-main {
+        background-color: var(--color-bg-warm) !important;
+    }
+    .fi-ta-ctn, .fi-wi-stats-overview-stat {
+        background-color: var(--color-card-bg) !important;
+        border: 1px solid var(--color-border-thin) !important;
+        border-radius: var(--radius-soft) !important;
+        box-shadow: var(--shadow-modern) !important;
+        transition: all 0.3s ease;
+    }
+    .fi-ta-ctn:hover, .fi-wi-stats-overview-stat:hover {
+        box-shadow: var(--shadow-modern-hover) !important;
+        transform: translateY(-2px);
+    }
+
+    /* Buttons */
+    .fi-btn {
+        border-radius: 0.5rem !important;
+        transition: all 0.2s ease-in-out !important;
+        font-weight: 500 !important;
+    }
+    .fi-btn-color-primary {
+        background-image: linear-gradient(135deg, #7C3AED, var(--color-primary-600)) !important;
+        background-color: var(--color-primary-600) !important;
+        border: none !important;
+        box-shadow: 0 2px 8px rgba(109, 40, 217, 0.25) !important;
+    }
+    .fi-btn-color-primary,
+    .fi-btn-color-primary .fi-btn-label,
+    .fi-btn-color-primary svg {
+        color: #ffffff !important;
+    }
+    .fi-btn-color-primary:hover {
+        background-image: linear-gradient(135deg, var(--color-primary-600), var(--color-primary-700)) !important;
+        box-shadow: 0 4px 12px rgba(109, 40, 217, 0.4) !important;
+        transform: translateY(-1px);
+    }
+    
+    .fi-btn-color-gray {
+        background-color: transparent !important;
+        border: 1px solid var(--color-gold-500) !important;
+    }
+    .fi-btn-color-gray,
+    .fi-btn-color-gray .fi-btn-label,
+    .fi-btn-color-gray svg {
+        color: var(--color-gold-600) !important;
+    }
+    .fi-btn-color-gray:hover {
+        background-color: var(--color-gold-50) !important;
+    }
+    .fi-btn-color-gray:hover,
+    .fi-btn-color-gray:hover .fi-btn-label,
+    .fi-btn-color-gray:hover svg {
+        color: var(--color-gold-700) !important;
+    }
+
+    /* Ensure inputs in main area are always dark text */
+    .fi-main input,
+    .fi-main select,
+    .fi-main textarea {
+        color: var(--color-text-primary) !important;
+    }
+    .fi-main input::placeholder,
+    .fi-main textarea::placeholder {
+        color: var(--color-text-secondary) !important;
+    }
+    
+    /* Tables */
+    .fi-ta-header {
+        background-color: #FAF8FF !important;
+        border-bottom: 1px solid var(--color-border-thin) !important;
+    }
+    .fi-ta-row {
+        transition: all 0.2s ease;
+    }
+    .fi-ta-row:hover {
+        background-color: var(--color-primary-50) !important;
+    }
+    
+    /* Typography responsive overrides */
+    h1, .fi-header-heading { font-size: var(--text-2xl) !important; }
+    h2 { font-size: var(--text-xl) !important; }
+    h3 { font-size: var(--text-lg) !important; }
+    p, span, div { font-size: var(--text-base); }
+    .text-sm { font-size: var(--text-sm) !important; }
+    .text-xs { font-size: var(--text-xs) !important; }
+}

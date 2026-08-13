@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /dashboard/
+Disallow: /workspace/
+Disallow: /form-pendaftaran/
+Allow: /
+
+Sitemap: https://primahalalcendekia.com/sitemap.xml
