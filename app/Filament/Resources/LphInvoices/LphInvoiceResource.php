@@ -6,6 +6,7 @@ use App\Domain\Projects\Actions\ClaimProjectRoleAction;
 use App\Domain\Projects\Actions\SaveLphInvoiceAction;
 use App\Enums\LphInstitute;
 use App\Enums\ProjectStatus;
+use App\Filament\Forms\Components\RupiahInput;
 use App\Filament\Resources\LphInvoices\Pages\ListLphInvoices;
 use App\Models\Project;
 use App\Support\StatusColor;
@@ -90,7 +91,7 @@ class LphInvoiceResource extends Resource
                         ->form([
                             Select::make('issuer')->label('Penerbit LPH')->options(array_combine(LphInstitute::values(), LphInstitute::values()))->required(),
                             TextInput::make('invoice_number')->label('Nomor Invoice')->required(),
-                            TextInput::make('amount')->label('Nominal')->numeric()->minValue(1)->required(),
+                            RupiahInput::make('amount')->label('Nominal')->minValue(1)->required(),
                             DatePicker::make('due_date')->label('Tenggat')->required(),
                             FileUpload::make('document')->label('Dokumen Invoice')->storeFiles(false)->required(),
                         ])
@@ -157,4 +158,3 @@ class LphInvoiceResource extends Resource
         return ['index' => ListLphInvoices::route('/')];
     }
 }
-

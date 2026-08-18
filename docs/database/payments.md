@@ -253,10 +253,10 @@ Payment Verification
 | Kode | Label UI |
 |---|---|
 | `BANK_TRANSFER` | Transfer Bank |
-| `VIRTUAL_ACCOUNT` | Virtual Account |
+| `VIRTUAL_ACCOUNT` | Rekening Virtual |
 | `QRIS` | QRIS |
 | `CASH` | Tunai |
-| `PAYMENT_GATEWAY` | Payment Gateway |
+| `PAYMENT_GATEWAY` | Gerbang Pembayaran |
 
 ---
 
@@ -353,6 +353,8 @@ Payment wajib memiliki tanggal pembayaran.
 Payment yang telah Verified tidak boleh diubah.
 
 Payment yang Rejected tidak dihitung sebagai pembayaran.
+
+Ketika Lead Draft dibatalkan, Payment yang masih Pending berubah menjadi Rejected dengan alasan pembatalan. Payment yang telah Verified atau Rejected tidak diubah dan tetap disimpan sebagai histori audit.
 
 Invoice dianggap lunas berdasarkan total Payment berstatus Verified.
 

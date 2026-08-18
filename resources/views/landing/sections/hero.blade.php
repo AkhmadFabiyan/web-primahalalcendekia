@@ -72,8 +72,8 @@
             <div class="absolute -inset-1 bg-gradient-to-tr from-primary to-accent rounded-3xl -z-10 blur-md opacity-50 transition-opacity duration-500 group-hover:opacity-70"></div>
             <div class="w-full bg-muted rounded-2xl border-4 border-white shadow-2xl overflow-hidden relative transform transition-transform duration-500 hover:-translate-y-2">
               <img 
-                src="{{ asset('landing/hero-phc.jpg') }}" 
-                alt="Tim Konsultan Prima Halal Cendekia" 
+                src="{{ $landingContent['hero_image_url'] }}"
+                alt="{{ $landingContent['hero_image_alt'] }}"
                 class="w-full h-auto transition-transform duration-700 group-hover:scale-110" 
               />
             </div>

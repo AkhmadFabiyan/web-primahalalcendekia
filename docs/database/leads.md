@@ -133,7 +133,10 @@ Skema pembayaran dan jumlah termin diisi pada Lead. Nominal setiap termin tidak 
 - Approval pertama selalu membuat Project baru dengan `project_number` unik. Jika `client_id` tersedia, Project dikaitkan ke Client existing; jika kosong, sistem membuat Client dengan `business_id = reserved_client_id`. Seluruh proses idempoten dan mempertahankan referensi Lead untuk audit.
 - Untuk Client Mitra, pembayaran pertama berarti Payment Invoice Klien termin pertama telah lunas dan di-approve. Invoice Cashback Mitra tidak menahan transisi Deal karena merupakan kewajiban keluar PHC.
 - Setiap termin Client Mitra menghasilkan dua Invoice dalam satu `billing_group_id`: Invoice Klien dan Invoice Mitra. Keduanya memakai identitas Klien yang sama; audience dan nominal membedakan tujuan finansialnya.
-- Lead tidak menggunakan Delete; status Batal menghentikan proses.
+- Lead tidak menggunakan Delete; status Batal menghentikan seluruh proses Lead dalam satu transaksi.
+- Pembatalan hanya tersedia saat Lead masih `DRAFT`. Seluruh Invoice Klien dan Invoice Mitra yang belum lunas berubah menjadi `CANCELLED`; Payment yang masih `PENDING` berubah menjadi `REJECTED` dengan alasan pembatalan.
+- Payment yang telah `VERIFIED` atau `REJECTED`, file, activity log, dan `reserved_client_id` tetap dipertahankan untuk audit. ID Klien yang sudah dicadangkan tidak boleh digunakan ulang.
+- Lead Draft yang valid belum memiliki Project. Jika ditemukan relasi Project atau Invoice yang sudah `PAID`, pembatalan dari modul Leads wajib ditolak dan dilanjutkan melalui workflow terkait.
 
 ---
 

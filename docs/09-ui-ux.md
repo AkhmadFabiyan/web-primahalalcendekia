@@ -134,15 +134,37 @@ Sidebar digunakan sebagai navigasi utama.
 
 Menu yang tampil mengikuti Role User.
 
-Navigation menu operasional menggunakan urutan resmi berikut dan hanya dirender bila Role/Permission mengizinkan:
+Navigation sidebar menggunakan urutan resmi berikut dan setiap menu hanya dirender bila Role/Permission mengizinkan:
 
-1. Leads
-2. Invoices
-3. Verifikasi Pembayaran
-4. Dokumen & Sertifikasi
-5. Plotting
-6. Booking Jadwal Audit
-7. Temuan Audit
+- Dasbor
+- Klien
+- Project
+
+1. **Operasional**
+   - Calon Klien
+   - Penagihan & Pembayaran
+   - Dokumen & Sertifikasi
+   - Persiapan Data SIHALAL
+   - Penjadwalan Audit
+   - Temuan Audit
+2. **Pemantauan**
+   - Laporan
+   - Laporan Masalah
+3. **Pengguna & Hak Akses**
+   - Pengguna
+   - Peran
+4. **Pengelolaan File**
+   - Kelola File
+   - Penyimpanan File
+5. **Manajemen Sistem**
+   - Riwayat Aktivitas
+   - Cadangan Data
+6. **Pengaturan**
+   - Pengaturan Notifikasi
+   - Preferensi Sistem
+   - Pengaturan Sistem
+
+Dasbor, Client, dan Project tidak berada di dalam navigation group. Urutan tidak mengubah authorization; menu yang tidak diizinkan tetap tidak dirender.
 
 Email akun dan password SIHALAL, Invoice LPH/Negara, dan Sertifikat berada sebagai proses baris berbeda dalam satu menu **Dokumen & Sertifikasi** tanpa tab; masing-masing action tetap mengikuti Permission dan status workflow. Password tidak pernah ditampilkan sebagai plain text setelah disimpan.
 
@@ -150,6 +172,10 @@ Sidebar dapat:
 
 - Expand
 - Collapse
+
+Angka pekerjaan yang belum selesai pada sidebar disebut **badge navigasi**. Badge mengambil snapshot awal saat halaman dirender, lalu diperbarui melalui event Laravel Reverb. Browser tidak melakukan polling badge berkala ketika WebSocket tersambung. Satu perubahan data mengirim sinyal invalidasi aman melalui private channel; browser melakukan maksimal satu request snapshot kecil setelah debounce untuk memperbarui seluruh badge yang dapat diakses pengguna sesuai Permission dan scope datanya. Jika Reverb terputus, fallback dimulai setelah 30 detik, memakai exponential backoff sampai lima menit, serta berhenti ketika tab tidak aktif atau browser offline.
+
+Sinyal realtime yang sama memperbarui komponen progres, status, KPI, tabel operasional, dan drawer Project yang sedang terlihat melalui event Livewire terarah. Browser tidak me-reload halaman dan tidak membuat polling terpisah untuk setiap widget. Perubahan beruntun digabung oleh debounce menjadi satu siklus sinkronisasi.
 
 ---
 

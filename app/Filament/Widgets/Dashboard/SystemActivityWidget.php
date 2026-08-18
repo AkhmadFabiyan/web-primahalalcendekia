@@ -2,6 +2,7 @@
 
 namespace App\Filament\Widgets\Dashboard;
 
+use App\Filament\Concerns\RefreshesOnRealtimeDataChange;
 use App\Support\UiText;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -10,6 +11,8 @@ use Spatie\Activitylog\Models\Activity;
 
 class SystemActivityWidget extends BaseWidget
 {
+    use RefreshesOnRealtimeDataChange;
+
     protected int|string|array $columnSpan = 'full';
 
     public function table(Table $table): Table
@@ -24,7 +27,8 @@ class SystemActivityWidget extends BaseWidget
                     ->dateTime()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('log_name')
-                    ->label('Jenis Aktivitas'),
+                    ->label('Jenis Aktivitas')
+                    ->formatStateUsing(fn ($state): string => UiText::label($state)),
                 Tables\Columns\TextColumn::make('description')
                     ->label('Aktivitas')
                     ->formatStateUsing(fn ($state, $record): string => UiText::activityDescription($state, $record->event)),

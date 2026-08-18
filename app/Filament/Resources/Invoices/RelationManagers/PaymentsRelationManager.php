@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Invoices\RelationManagers;
 
 use App\Enums\PaymentMethod;
 use App\Enums\PaymentStatus;
+use App\Filament\Forms\Components\RupiahInput;
 use App\Models\Payment;
 use App\Support\StatusColor;
 use Filament\Actions\ActionGroup;
@@ -46,9 +47,9 @@ class PaymentsRelationManager extends RelationManager
                     ->required(),
                 DatePicker::make('payment_date')
                     ->required(),
-                TextInput::make('amount')
+                RupiahInput::make('amount')
                     ->required()
-                    ->numeric(),
+                    ->minValue(1),
                 Select::make('payment_method')
                     ->options(PaymentMethod::class)
                     ->default('BANK_TRANSFER')

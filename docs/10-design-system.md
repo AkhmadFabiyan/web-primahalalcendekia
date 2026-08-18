@@ -146,6 +146,22 @@ Body:
 
 ---
 
+# Format Nominal
+
+Seluruh field input nominal wajib menggunakan format Rupiah dengan pemisah ribuan titik saat diketik dan ketika ditampilkan.
+
+Contoh:
+
+```text
+Rp 15.000.000
+```
+
+Pemisah ribuan hanya berlaku pada lapisan tampilan. Nilai yang divalidasi, diproses, dan disimpan tetap berupa angka murni tanpa mengubah field, tipe data, payload, atau struktur database.
+
+Field angka non-uang seperti jumlah termin, urutan, dan nomor dokumen tidak menggunakan format Rupiah.
+
+---
+
 # Color Palette
 
 ## Primary
@@ -205,11 +221,11 @@ Seluruh tabel, badge, filter, infolist, dan detail menggunakan pemetaan yang sam
 
 | Kelompok status | Warna Filament | Contoh |
 |---|---|---|
-| Draft / Belum | `gray` | Draft, TODO, Belum Dikerjakan |
-| Proses / Menunggu | `warning` | Proses, Pending, Partial, Review |
-| Terbit / Aktif | `info` | Invoice Diterbitkan, Project Aktif, Form Submitted |
-| Selesai / Lunas | `success` | Deal, Verified, Paid, Completed |
-| Batal / Ditolak / Error | `danger` | Cancelled, Rejected, Revision gagal |
+| Draf / Belum | `gray` | Draf, Belum Dikerjakan |
+| Proses / Menunggu | `warning` | Proses, Menunggu, Terbayar Sebagian, Pemeriksaan |
+| Terbit / Aktif | `info` | Invoice Diterbitkan, Project Aktif, Formulir Terkirim |
+| Selesai / Lunas | `success` | Menjadi Klien, Terverifikasi, Lunas, Selesai |
+| Batal / Ditolak / Bermasalah | `danger` | Dibatalkan, Ditolak, Revisi Belum Berhasil |
 
 Warna tidak boleh ditentukan berbeda pada masing-masing Resource. Gunakan enum `HasColor` atau `App\Support\StatusColor` sebagai pemetaan tunggal.
 
@@ -407,6 +423,8 @@ Dropdown status menampilkan label, progress otomatis, dan konfirmasi saat nilai 
 # Table
 
 Table merupakan komponen utama aplikasi.
+
+Header dan isi kolom yang menampilkan status menggunakan perataan kiri agar selaras dengan kolom data lainnya dan alur baca tabel tetap konsisten.
 
 Mendukung:
 

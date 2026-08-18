@@ -20,24 +20,24 @@
     <div class="animate-gallery-marquee flex w-max group-hover:[animation-play-state:paused] pb-8 pt-4">
       <!-- Set 1 -->
       <div class="flex gap-8 md:gap-16 shrink-0 pr-4 md:pr-6">
-        @for($index = 1; $index <= 6; $index++)
+        @foreach($landingContent['gallery_images'] as $image)
           <div class="w-[85vw] sm:w-[45vw] md:w-[35vw] max-w-md shrink-0 aspect-[4/3] bg-muted rounded-2xl border border-border shadow-[0_4px_10px_rgba(0,0,0,0.02)] overflow-hidden relative group/card cursor-pointer">
             <div class="w-full h-full flex items-center justify-center transform transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover/card:scale-110">
-               <img src="{{ asset('landing/dok-' . $index . '.jpg') }}" alt="Dokumentasi {{ $index }}" class="w-full h-full object-cover z-0" loading="lazy" />
+               <img src="{{ $image['url'] }}" alt="{{ $image['alt'] }}" class="w-full h-full object-cover z-0" loading="lazy" />
             </div>
           </div>
-        @endfor
+        @endforeach
       </div>
       
       <!-- Set 2 for infinite loop -->
       <div class="flex gap-8 md:gap-16 shrink-0 pr-4 md:pr-6">
-        @for($index = 1; $index <= 6; $index++)
+        @foreach($landingContent['gallery_images'] as $image)
           <div class="w-[85vw] sm:w-[45vw] md:w-[35vw] max-w-md shrink-0 aspect-[4/3] bg-muted rounded-2xl border border-border shadow-[0_4px_10px_rgba(0,0,0,0.02)] overflow-hidden relative group/card cursor-pointer">
             <div class="w-full h-full flex items-center justify-center transform transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover/card:scale-110">
-               <img src="{{ asset('landing/dok-' . $index . '.jpg') }}" alt="Dokumentasi {{ $index }}" class="w-full h-full object-cover z-0" loading="lazy" />
+               <img src="{{ $image['url'] }}" alt="{{ $image['alt'] }}" class="w-full h-full object-cover z-0" loading="lazy" />
             </div>
           </div>
-        @endfor
+        @endforeach
       </div>
     </div>
   </div>

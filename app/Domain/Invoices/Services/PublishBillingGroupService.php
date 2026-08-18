@@ -24,7 +24,7 @@ class PublishBillingGroupService
             FinanceAuthorization::ensureProjectOwnership($lockedInvoice->project, $actor, 'Manage:Invoices');
 
             if ($lockedInvoice->status !== InvoiceStatus::DRAFT) {
-                throw new InvalidArgumentException('Hanya billing group Draft yang dapat diterbitkan.');
+                throw new InvalidArgumentException('Hanya kelompok Invoice berstatus Draf yang dapat diterbitkan.');
             }
 
             Invoice::query()

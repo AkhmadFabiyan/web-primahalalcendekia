@@ -76,12 +76,13 @@ Badge navigation **Leads** menampilkan jumlah Lead berstatus `DRAFT` yang belum 
 Halaman terdiri dari:
 
 1. Header
-2. Toolbar
-3. Filter
-4. Data Table
-5. Pagination
-6. Drawer Detail
-7. Form Lead
+2. Ringkasan
+3. Toolbar
+4. Filter
+5. Data Table
+6. Pagination
+7. Drawer Detail
+8. Form Lead
 
 ---
 
@@ -90,8 +91,14 @@ Halaman terdiri dari:
 Menampilkan:
 
 - Judul Halaman
-- Jumlah Lead
+- Deskripsi singkat fungsi workspace
 - Tombol Tambah Lead
+
+---
+
+# Ringkasan
+
+Menampilkan kartu **Total Leads**, **Perlu Ditindaklanjuti**, **Menjadi Klien**, dan **Dibatalkan** sesuai scope data pengguna. Ringkasan diperbarui melalui mekanisme realtime bersama tanpa polling widget tersendiri.
 
 ---
 
@@ -126,19 +133,19 @@ Kolom yang ditampilkan:
 
 - No
 - Tanggal Masuk
-- ID Lead
 - ID Klien — kosong sampai pembayaran aktivasi disetujui Finance
 - Nama Perusahaan
-- PIC
-- Nomor HP PIC
-- Tipe Klien
 - Layanan
+- Tipe Klien
+- Tim Marketing
+- Formulir Pendaftaran — status kelengkapan formulir publik
 - Nominal Klien
-- Marketing
-- Status
-- Formulir Publik
 - Invoice Aktivasi — status; menjadi link download PDF setelah diterbitkan Finance
+- Tanggal Pembayaran — tanggal Invoice Aktivasi Klien termin pertama dinyatakan lunas
+- Status Lead
 - Action
+
+Kolom mengikuti alur baca identitas, layanan, penanggung jawab, informasi komersial, dan progres. ID Lead, PIC, nomor HP PIC, rincian formulir, serta histori pembayaran tetap tersedia pada aksi **Lihat Semua Data** dan tidak memenuhi tabel utama.
 
 ---
 
@@ -147,7 +154,7 @@ Kolom yang ditampilkan:
 Setiap baris memiliki aksi:
 
 - Lihat Semua Data
-- Edit Semua Data
+- Ubah Semua Data
 - Batal
 
 Seluruh action baris, termasuk **Copy Link Form** ketika tersedia, dirender dalam satu dropdown ikon tiga titik agar tabel tetap ringkas. Copy Link Form dijalankan langsung pada browser; apabila Clipboard API tidak tersedia, sistem menampilkan fallback agar URL dapat disalin manual.
@@ -162,7 +169,7 @@ Action mengikuti hak akses pengguna.
 
 Drawer **Lihat Semua Data** memakai schema yang sama dengan Form Lead dalam kondisi read-only. Seluruh bagian profil perusahaan, alamat, kontak PIC, data formulir publik, penyelia halal, dokumen, mitra, Marketing, layanan, paket, nominal, dan skema pembayaran ditampilkan sesuai tipe Lead serta data yang tersedia.
 
-Action **Edit Semua Data** memakai schema yang sama dalam kondisi editable dan hanya tersedia untuk Lead Draft sesuai Permission Shield serta ownership Marketing. Dengan demikian field View dan Edit tidak memiliki kontrak tampilan yang berbeda.
+Action **Ubah Semua Data** memakai schema yang sama dalam kondisi editable dan hanya tersedia untuk Lead Draft sesuai Permission Shield serta ownership Marketing. Dengan demikian field View dan Ubah tidak memiliki kontrak tampilan yang berbeda.
 
 ## Aktivitas
 

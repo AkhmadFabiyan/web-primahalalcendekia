@@ -19,7 +19,7 @@ class InvoiceTableColumns
                 ->getStateUsing(fn (Lead $record) => $record->project?->project_number ?? 'Belum Terbentuk'),
             TextColumn::make('company_name')->label('Nama')->searchable(),
             TextColumn::make('client_type')->label('Jenis Klien')->badge(),
-            TextColumn::make('finance_pic')->label('PIC Finance/Accounting')
+            TextColumn::make('finance_pic')->label('Penanggung Jawab Keuangan')
                 ->getStateUsing(fn (Lead $record): string => InvoiceTableState::financePicName($record) ?? 'Belum ditetapkan')
                 ->placeholder('Belum ditetapkan'),
             TextColumn::make('current_term')->label('Skema / Termin Saat Ini')->badge()

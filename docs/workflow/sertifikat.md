@@ -203,9 +203,9 @@ Admin Perusahaan mengunggah:
 
 Format yang didukung mengikuti kebijakan sistem.
 
-Pada worklist **Dokumen & Sertifikasi**, state **Upload Sertifikat** dapat langsung dibuka ketika Task `CERTIFICATE_UPLOAD` masih `TODO` maupun sudah `IN_PROGRESS`. Jika masih `TODO`, penyimpanan form terlebih dahulu melakukan claim Task dan menetapkan PIC Project sesuai Permission serta Assignment, kemudian menyimpan Sertifikat dalam satu alur pengguna. Validasi Invoice Negara lunas dan status **Menunggu Penerbitan BPJPH** tetap wajib.
+Pada worklist **Dokumen & Sertifikasi**, Task `CERTIFICATE_UPLOAD` berstatus `TODO` hanya menyediakan **Mulai Proses**. State **Unggah Sertifikat** baru dapat dibuka setelah Task berstatus `IN_PROGRESS` dan PIC Project telah ditetapkan. Validasi Invoice Negara lunas dan status **Menunggu Penerbitan BPJPH** tetap wajib.
 
-Status UI sebelum upload harus menyebutkan prasyarat yang belum terpenuhi: **Menunggu Penerbitan BPJPH**, **Menunggu Invoice Negara**, atau **Menunggu Invoice Negara Lunas**. Label generik **Menunggu Tahap** tidak digunakan. Untuk kompatibilitas data lama, apabila Invoice Negara sudah lunas dan status Auditor sudah **Menunggu Penerbitan BPJPH** tetapi Task belum terbentuk, action Upload Sertifikat membuat Task secara idempoten sebelum claim dan penyimpanan.
+Status UI sebelum upload harus menyebutkan prasyarat yang belum terpenuhi: **Menunggu Penerbitan BPJPH**, **Menunggu Invoice Negara**, atau **Menunggu Invoice Negara Lunas**. Label generik **Menunggu Tahap** tidak digunakan. Apabila seluruh prasyarat terpenuhi tetapi Task belum terbentuk karena data/event lama, alur pembentuk Task harus diperbaiki atau dijalankan ulang; action unggah tidak boleh membuat maupun mengklaim Task secara diam-diam.
 
 ---
 
@@ -215,7 +215,8 @@ Admin Perusahaan mengisi:
 
 - Nomor Sertifikat.
 - Tanggal Terbit.
-- Tanggal Berlaku (apabila diperlukan).
+
+Masa berlaku tidak diminta pada form unggah. Kolom `valid_until` tetap nullable pada penyimpanan untuk kompatibilitas data lama.
 
 ---
 

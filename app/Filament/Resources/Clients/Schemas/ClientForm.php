@@ -58,18 +58,18 @@ class ClientForm
                     ])
                     ->columns(2),
 
-                Section::make('Informasi PIC & Penyelia')
+                Section::make('Informasi Penanggung Jawab & Penyelia')
                     ->schema([
                         TextInput::make('pic_name')
-                            ->label('Nama PIC')
+                            ->label('Nama Penanggung Jawab')
                             ->required()
                             ->maxLength(255),
                         TextInput::make('pic_phone')
-                            ->label('Nomor HP PIC')
+                            ->label('Nomor HP Penanggung Jawab')
                             ->tel()
                             ->maxLength(255),
                         TextInput::make('pic_email')
-                            ->label('Email PIC')
+                            ->label('Email Penanggung Jawab')
                             ->email()
                             ->maxLength(255),
                         TextInput::make('penyelia_name')

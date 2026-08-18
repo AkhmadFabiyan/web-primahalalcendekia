@@ -235,4 +235,3 @@ abstract class OperationalTaskResource extends Resource
             ->all();
     }
 }
-

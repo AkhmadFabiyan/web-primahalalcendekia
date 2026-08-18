@@ -10,8 +10,8 @@ enum AuditMethod: string
     public function label(): string
     {
         return match ($this) {
-            self::ONLINE => 'Daring (Online)',
-            self::OFFLINE => 'Tatap Muka (Offline)',
+            self::ONLINE => 'Daring',
+            self::OFFLINE => 'Tatap Muka',
         };
     }
 }

@@ -6,8 +6,20 @@ use App\Domain\Notifications\Listeners\NotificationEventSubscriber;
 use App\Domain\Projects\Listeners\ActivateProjectOnPaymentVerified;
 use App\Events\PaymentVerified;
 use App\Listeners\LogSuccessfulLogin;
+use App\Models\AuditFinding;
+use App\Models\AuditSchedule;
+use App\Models\Certificate;
+use App\Models\Client;
+use App\Models\Document;
+use App\Models\Invoice;
 use App\Models\Lead;
+use App\Models\Payment;
+use App\Models\Project;
+use App\Models\ProjectAssignment;
+use App\Models\Task;
+use App\Models\WorkflowStep;
 use App\Observers\LeadObserver;
+use App\Observers\NavigationBadgeObserver;
 use App\Support\ClientMediaPathGenerator;
 use App\Support\DateFormat;
 use Filament\Forms\Components\DatePicker;
@@ -50,6 +62,18 @@ class AppServiceProvider extends ServiceProvider
             ->displayFormat(DateFormat::DATE_TIME));
 
         Lead::observe(LeadObserver::class);
+        Lead::observe(NavigationBadgeObserver::class);
+        Invoice::observe(NavigationBadgeObserver::class);
+        Project::observe(NavigationBadgeObserver::class);
+        ProjectAssignment::observe(NavigationBadgeObserver::class);
+        Task::observe(NavigationBadgeObserver::class);
+        WorkflowStep::observe(NavigationBadgeObserver::class);
+        AuditSchedule::observe(NavigationBadgeObserver::class);
+        AuditFinding::observe(NavigationBadgeObserver::class);
+        Payment::observe(NavigationBadgeObserver::class);
+        Document::observe(NavigationBadgeObserver::class);
+        Certificate::observe(NavigationBadgeObserver::class);
+        Client::observe(NavigationBadgeObserver::class);
 
         Event::listen(
             PaymentVerified::class,

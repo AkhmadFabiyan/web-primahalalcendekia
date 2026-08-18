@@ -45,6 +45,26 @@ class PublicLeadFormTest extends TestCase
             ->assertDontSee('input[type="file"]:not([class*="filepond"])', false);
     }
 
+    public function test_cancelled_lead_public_form_is_no_longer_accessible(): void
+    {
+        $lead = Lead::query()->create([
+            'company_name' => 'Usaha Batal',
+            'pic_name' => 'PIC Batal',
+            'pic_phone' => '081234567890',
+            'client_type' => ClientType::DIRECT,
+            'service_type' => ServiceType::HALAL,
+            'package_type' => PackageType::REGULAR,
+            'client_nominal' => 10_000_000,
+            'payment_scheme' => PaymentScheme::SINGLE_PAYMENT,
+            'installment_count' => 1,
+            'marketing_id' => User::factory()->create()->id,
+            'status' => LeadStatus::CANCELLED,
+        ]);
+
+        $this->get(route('public.lead.form', $lead->form_token))
+            ->assertForbidden();
+    }
+
     public function test_existing_sppg_data_reopens_the_sppg_form_variant(): void
     {
         $lead = Lead::query()->create([

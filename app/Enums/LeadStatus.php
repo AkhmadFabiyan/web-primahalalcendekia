@@ -15,8 +15,8 @@ enum LeadStatus: string implements HasColor, HasLabel
     public function getLabel(): string
     {
         return match ($this) {
-            self::DRAFT => 'Draft',
-            self::DEAL => 'Deal',
+            self::DRAFT => 'Draf',
+            self::DEAL => 'Menjadi Klien',
             self::CANCELLED => 'Batal',
         };
     }

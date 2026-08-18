@@ -1,3 +1,4 @@
+@if($landingContent['client_logos'] !== [])
 <section class="py-8 md:py-16 bg-white border-y border-border/50 overflow-hidden relative">
   <div class="w-full px-6 md:px-12 lg:px-24 xl:px-32 2xl:px-48 mb-6 md:mb-8">
     <div data-aos="fade-in">
@@ -14,17 +15,17 @@
     
     <div class="animate-marquee whitespace-nowrap flex items-center gap-8 md:gap-16 py-4 group-hover:[animation-play-state:paused]">
       <!-- First set of logos -->
-      @for($i = 1; $i <= 6; $i++)
+      @foreach($landingContent['client_logos'] as $logo)
         <div class="flex items-center justify-center w-24 md:w-32 h-12 grayscale opacity-40 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300 ease-out cursor-pointer">
-          <div class="text-xl md:text-2xl xl:text-3xl 2xl:text-4xl font-bold text-muted-foreground/50 transition-colors duration-300">LOGO {{ $i }}</div>
+          <img src="{{ $logo['url'] }}" alt="{{ $logo['alt'] }}" class="h-full w-full object-contain" loading="lazy" />
         </div>
-      @endfor
+      @endforeach
       <!-- Duplicate set for seamless loop -->
-      @for($i = 1; $i <= 6; $i++)
+      @foreach($landingContent['client_logos'] as $logo)
         <div class="flex items-center justify-center w-24 md:w-32 h-12 grayscale opacity-40 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300 ease-out cursor-pointer">
-          <div class="text-xl md:text-2xl xl:text-3xl 2xl:text-4xl font-bold text-muted-foreground/50 transition-colors duration-300">LOGO {{ $i }}</div>
+          <img src="{{ $logo['url'] }}" alt="{{ $logo['alt'] }}" class="h-full w-full object-contain" loading="lazy" />
         </div>
-      @endfor
+      @endforeach
     </div>
   </div>
   
@@ -40,3 +41,4 @@
     }
   </style>
 </section>
+@endif

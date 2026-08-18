@@ -7,7 +7,7 @@
           <div class="flex flex-col gap-[1rem]">
             <div class="flex items-center gap-[0.75rem]">
               <div class="bg-white p-1 rounded-[0.75rem]">
-                <img src="{{ asset('landing/logo.png') }}" alt="Prima Halal Cendekia Logo" width="40" height="40" class="w-[2.5rem] h-[2.5rem] object-contain" />
+                <img src="{{ $landingContent['application_logo_url'] ?? asset('landing/logo.png') }}" alt="Prima Halal Cendekia Logo" width="40" height="40" class="w-[2.5rem] h-[2.5rem] object-contain" />
               </div>
               <div class="text-2xl md:text-3xl xl:text-4xl font-extrabold text-white leading-tight">
                 Prima Halal<br/>Cendekia

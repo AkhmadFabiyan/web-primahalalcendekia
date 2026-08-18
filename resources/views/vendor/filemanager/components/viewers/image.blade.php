@@ -40,13 +40,13 @@ Variables:
     {{-- Loading State --}}
     <div x-show="loading && !error" class="flex flex-col items-center justify-center">
         <div class="w-8 h-8 border-4 border-primary-500 border-t-transparent rounded-full animate-spin mb-2"></div>
-        <span class="text-sm text-gray-500 dark:text-gray-400">Loading preview...</span>
+        <span class="text-sm text-gray-500 dark:text-gray-400">Memuat pratinjau...</span>
     </div>
 
     {{-- Error State --}}
     <div x-show="error" x-cloak class="flex flex-col items-center justify-center text-center p-6">
         {!! FileManagerIcon::ExclamationTriangle->render('w-12 h-12 text-amber-500 mb-3') !!}
-        <p class="text-gray-700 dark:text-gray-300 font-medium">Preview not available</p>
+        <p class="text-gray-700 dark:text-gray-300 font-medium">Pratinjau tidak tersedia</p>
         <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
             This image could not be loaded. It may be inaccessible or the URL has expired.
         </p>
@@ -57,7 +57,7 @@ Variables:
                 class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-primary-600 hover:bg-primary-500 text-white rounded-lg transition-colors text-sm"
             >
                 {!! FileManagerIcon::ArrowDownTray->render('w-4 h-4') !!}
-                Try Download
+                Coba Unduh
             </a>
         @endif
     </div>

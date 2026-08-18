@@ -57,7 +57,7 @@ class AuditSchedulingResourceTest extends TestCase
             ->test(ListAuditSchedulings::class)
             ->mountTableAction('schedule', $task)
             ->assertMountedActionModalSee([
-                'Booking Jadwal Audit',
+                'Atur Jadwal Audit',
                 'Tanggal Audit',
                 'Metode Audit',
                 'Lokasi / Tautan Audit',
@@ -147,5 +147,35 @@ class AuditSchedulingResourceTest extends TestCase
         ]);
 
         $this->assertSame([$review->id], AuditFindingResource::getEloquentQuery()->pluck('id')->all());
+    }
+
+    public function test_unstarted_booking_only_exposes_start_process(): void
+    {
+        $this->seed(RolePermissionSeeder::class);
+        $user = User::factory()->create();
+        $user->assignRole('Super Admin');
+        $project = Project::factory()->create();
+        $task = Task::factory()->create([
+            'project_id' => $project->id,
+            'task_type' => TaskType::AUDIT_SCHEDULING,
+            'responsible_role' => 'Pendamping Auditor',
+            'status' => TaskStatus::TODO,
+        ]);
+        WorkflowStep::create([
+            'project_id' => $project->id,
+            'step_code' => 'COMPANION_PROGRESS',
+            'workflow_lane' => 'B',
+            'track_code' => 'COMPANION',
+            'status' => CompanionStatus::AUDIT_PREPARATION,
+            'is_required' => true,
+        ]);
+
+        Livewire::actingAs($user)
+            ->test(ListAuditSchedulings::class)
+            ->assertTableActionVisible('start', $task)
+            ->assertTableActionHidden('mark_evidence_incomplete', $task)
+            ->assertTableActionHidden('schedule', $task)
+            ->assertTableActionHidden('reschedule', $task)
+            ->assertTableActionHidden('finish_booking', $task);
     }
 }

@@ -1,19 +1,24 @@
 <?php
 
 use App\Http\Controllers\InvoicePrintController;
+use App\Http\Controllers\NavigationBadgeController;
+use App\Http\Controllers\SitemapController;
 use App\Livewire\PublicLeadForm;
 use App\Models\Certificate;
+use App\Services\LandingPageContentService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('landing.welcome');
+Route::get('/', function (LandingPageContentService $landingPageContent) {
+    return view('landing-new.welcome', [
+        'landingContent' => $landingPageContent->get(),
+    ]);
 })->name('public.home');
 
-Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'index'])->name('public.sitemap');
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('public.sitemap');
 
-Route::get('/klien', function () {
+Route::get('/klien', function (LandingPageContentService $landingPageContent) {
     $certificates = Cache::remember('public_certificates', 3600, function () {
         return Certificate::with('project.client')->get()->map(function ($cert) {
             return [
@@ -25,12 +30,17 @@ Route::get('/klien', function () {
         });
     });
 
-    return view('landing.klien', compact('certificates'));
+    return view('landing.klien', [
+        'certificates' => $certificates,
+        'landingContent' => $landingPageContent->get(),
+    ]);
 })->name('public.klien');
 
 Route::get('/form-pendaftaran/{token}', PublicLeadForm::class)->name('public.lead.form');
 
 Route::middleware(['auth'])->group(function () {
+    Route::get('/dashboard/navigation-badges', NavigationBadgeController::class)
+        ->name('navigation-badges.snapshot');
     Route::get('/finance/invoices/{invoice}/print', InvoicePrintController::class)->name('invoice.print');
     Route::redirect('/reports', '/dashboard/reports');
 

@@ -186,8 +186,8 @@ class InvoiceTableActionsTest extends TestCase
                 'Nominal Klien',
                 'Termin 1',
                 $invoice->invoice_number,
-                'Siapkan / Atur Invoice Draft',
-                'Atur Tenggat & Ubah Draft',
+                'Siapkan / Atur Draf Invoice',
+                'Atur Tenggat & Ubah Draf',
                 'Terbitkan Invoice',
             ])
             ->mountAction(TestAction::make('edit_draft_invoice')

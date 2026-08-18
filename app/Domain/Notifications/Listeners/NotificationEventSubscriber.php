@@ -31,8 +31,8 @@ class NotificationEventSubscriber
         $this->sendNotification->execute(
             $financeUsers,
             'LEAD_DEAL',
-            'Lead Deal',
-            'Lead baru telah menjadi Project aktif dan billing schedule tersedia.',
+            'Calon Klien Resmi Menjadi Klien',
+            'Project sudah aktif dan jadwal penagihan sudah tersedia.',
             'HIGH',
             $project->id,
             'Project',

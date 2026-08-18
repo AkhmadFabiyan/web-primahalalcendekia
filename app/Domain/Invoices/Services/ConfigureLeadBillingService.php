@@ -36,13 +36,13 @@ class ConfigureLeadBillingService
 
             if ($lockedLead->status !== LeadStatus::DRAFT) {
                 throw ValidationException::withMessages([
-                    'lead' => 'Nominal dan skema hanya dapat diatur sebelum Lead menjadi Deal.',
+                    'lead' => 'Nominal dan skema pembayaran hanya dapat diatur sebelum calon klien resmi menjadi Klien.',
                 ]);
             }
 
             if ($lockedLead->invoices->contains(fn (Invoice $invoice): bool => $invoice->status !== InvoiceStatus::DRAFT)) {
                 throw ValidationException::withMessages([
-                    'invoice' => 'Nominal dan skema tidak dapat diubah setelah Invoice diterbitkan.',
+                    'invoice' => 'Nominal dan skema pembayaran tidak dapat diubah setelah Invoice diterbitkan.',
                 ]);
             }
 

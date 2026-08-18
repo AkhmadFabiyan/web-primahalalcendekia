@@ -27,13 +27,13 @@ class VerifyPaymentService
             $lockedPayment = Payment::query()->lockForUpdate()->findOrFail($payment->id);
 
             if ($lockedPayment->status !== PaymentStatus::PENDING) {
-                throw new \Exception('Payment is already '.$lockedPayment->status->value.' and cannot be verified.');
+                throw new \Exception('Pembayaran ini sudah diproses dan tidak dapat diverifikasi kembali.');
             }
 
             $invoice = Invoice::where('id', $lockedPayment->invoice_id)->lockForUpdate()->firstOrFail();
 
             if ($invoice->status === InvoiceStatus::DRAFT) {
-                throw new \InvalidArgumentException('Invoice Draft harus diterbitkan sebelum pembayaran diverifikasi.');
+                throw new \InvalidArgumentException('Invoice masih berupa draf. Terbitkan Invoice sebelum memverifikasi pembayaran.');
             }
 
             if (in_array($invoice->status, [InvoiceStatus::PAID, InvoiceStatus::CANCELLED], true)) {

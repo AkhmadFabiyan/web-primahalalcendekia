@@ -17,6 +17,12 @@ class DocumentTypeResource extends Resource
 {
     protected static ?string $model = DocumentType::class;
 
+    protected static ?string $modelLabel = 'Jenis Dokumen';
+
+    protected static ?string $pluralModelLabel = 'Jenis Dokumen';
+
+    protected static ?string $navigationLabel = 'Jenis Dokumen';
+
     protected static \BackedEnum|string|null $navigationIcon = 'heroicon-o-document-text';
 
     protected static ?string $cluster = Settings::class;

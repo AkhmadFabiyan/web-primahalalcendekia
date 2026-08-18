@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Enums\LeadStatus;
 use App\Livewire\Schemas\PublicLeadFormSchema;
 use App\Models\Lead;
 use Filament\Forms\Concerns\InteractsWithForms;
@@ -26,6 +27,10 @@ class PublicLeadForm extends Component implements HasForms
     public function mount($token): void
     {
         $this->lead = Lead::query()->where('form_token', $token)->firstOrFail();
+
+        if ($this->lead->status !== LeadStatus::DRAFT) {
+            abort(403, 'Formulir ini sudah tidak aktif.');
+        }
 
         if ($this->lead->form_status === 'SUBMITTED') {
             abort(403, 'Formulir ini sudah diisi.');
@@ -61,6 +66,12 @@ class PublicLeadForm extends Component implements HasForms
 
     public function submit(): void
     {
+        $this->lead->refresh();
+
+        if ($this->lead->status !== LeadStatus::DRAFT) {
+            abort(403, 'Formulir ini sudah tidak aktif.');
+        }
+
         $data = $this->form->getState();
         $updateData = ['form_status' => 'SUBMITTED'];
         $fields = [

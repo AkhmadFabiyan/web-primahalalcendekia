@@ -51,6 +51,7 @@ File pada folder `database/` adalah kontrak schema implementasi. Daftar kolom, n
 - database/logs.md
 - database/notifications.md
 - database/audits.md
+- database/landing-pages.md
 
 ---
 
@@ -256,6 +257,16 @@ Menyimpan seluruh lampiran Project.
 Referensi:
 
 database/documents.md
+
+---
+
+## Landing Page
+
+Entitas singleton `landing_pages` menjadi pemilik media landing page. File fisik hero, logo klien, dan galeri disimpan oleh Spatie Media Library melalui collection terpisah; tabel `landing_pages` tidak menyimpan path, MIME type, atau ukuran file.
+
+Referensi:
+
+database/landing-pages.md
 
 ---
 

@@ -82,7 +82,7 @@ class PaymentVerificationResource extends Resource
                 TextColumn::make('row_number')->label('No')->rowIndex(),
                 TextColumn::make('created_at')->label('Tanggal Masuk')->date()->sortable(),
                 TextColumn::make('client_id')->label('ID Klien')->getStateUsing(fn (Payment $record) => $record->invoice->project?->client?->business_id ?? $record->invoice->lead?->reserved_client_id),
-                TextColumn::make('project_number')->label('Nomor Project')->getStateUsing(fn (Payment $record) => $record->invoice->project?->project_number ?? 'Pra-Deal'),
+                TextColumn::make('project_number')->label('Nomor Project')->getStateUsing(fn (Payment $record) => $record->invoice->project?->project_number ?? 'Belum Menjadi Klien'),
                 TextColumn::make('company_name')->label('Nama Usaha')->getStateUsing(fn (Payment $record) => $record->invoice->project?->client?->company_name ?? $record->invoice->lead?->company_name),
                 TextColumn::make('service_type')->label('Layanan')->badge()->getStateUsing(fn (Payment $record) => $record->invoice->project?->service_type ?? $record->invoice->lead?->service_type),
                 TextColumn::make('pic_role')->label('Penanggung Jawab')->default(FinanceAuthorization::assignmentRole()),
@@ -142,4 +142,3 @@ class PaymentVerificationResource extends Resource
         return ['index' => ListPaymentVerifications::route('/')];
     }
 }
-

@@ -17,6 +17,7 @@ class ActivityInfolist
                     ->label('ID'),
                 TextEntry::make('log_name')
                     ->label('Jenis Aktivitas')
+                    ->formatStateUsing(fn ($state): string => UiText::label($state))
                     ->placeholder('-'),
                 TextEntry::make('description')
                     ->label('Aktivitas')

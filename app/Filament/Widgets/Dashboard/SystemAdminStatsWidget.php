@@ -2,6 +2,7 @@
 
 namespace App\Filament\Widgets\Dashboard;
 
+use App\Filament\Concerns\RefreshesOnRealtimeDataChange;
 use App\Models\Role;
 use App\Models\User;
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
@@ -11,6 +12,8 @@ use Spatie\Permission\Models\Permission;
 
 class SystemAdminStatsWidget extends BaseWidget
 {
+    use RefreshesOnRealtimeDataChange;
+
     protected int|string|array $columnSpan = 'full';
 
     protected function getStats(): array

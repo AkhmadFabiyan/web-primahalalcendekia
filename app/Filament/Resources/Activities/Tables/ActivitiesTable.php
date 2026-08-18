@@ -23,6 +23,7 @@ class ActivitiesTable
                     ->searchable(),
                 TextColumn::make('log_name')
                     ->label('Jenis Aktivitas')
+                    ->formatStateUsing(fn ($state): string => UiText::label($state))
                     ->searchable(),
                 TextColumn::make('event')
                     ->label('Perubahan')

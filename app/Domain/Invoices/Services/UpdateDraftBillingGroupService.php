@@ -20,7 +20,7 @@ class UpdateDraftBillingGroupService
 
             if ($lockedInvoice->status !== InvoiceStatus::DRAFT) {
                 throw ValidationException::withMessages([
-                    'invoice' => 'Hanya Invoice Draft yang dapat diubah.',
+                    'invoice' => 'Hanya Invoice berstatus Draf yang dapat diubah.',
                 ]);
             }
 

@@ -41,7 +41,7 @@ class ClientsTable
                     ->searchable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('pic_name')
-                    ->label('PIC')
+                    ->label('Penanggung Jawab')
                     ->searchable(),
                 TextColumn::make('pic_phone')
                     ->label('No. HP')
@@ -60,7 +60,7 @@ class ClientsTable
                 ActionGroup::make([
                     ViewAction::make(),
                     EditAction::make(),
-                ])->tooltip('Aksi Client'),
+                ])->tooltip('Aksi Klien'),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

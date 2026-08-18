@@ -26,7 +26,7 @@ class PlottingResource extends OperationalTaskResource
 
     protected static string|\UnitEnum|null $navigationGroup = 'Operasional';
 
-    protected static ?string $navigationLabel = 'Plotting';
+    protected static ?string $navigationLabel = 'Persiapan Data SIHALAL';
 
     protected static ?string $slug = 'plotting';
 
@@ -89,13 +89,13 @@ class PlottingResource extends OperationalTaskResource
                             EntryStatus::SUBMITTED_TO_LPH,
                             $data['reason'] ?? null,
                         );
-                        Notification::make()->title('Status Plotting diperbarui')->success()->send();
+                        Notification::make()->title('Tahap persiapan data berhasil diperbarui')->success()->send();
                     } catch (\Throwable $exception) {
                         Notification::make()->title('Status gagal diperbarui')->body($exception->getMessage())->danger()->send();
                     }
                 }),
             Action::make('approve_plotting')
-                ->label('Setujui Plotting')
+                ->label('Setujui Persiapan Data')
                 ->icon('heroicon-o-check-circle')
                 ->color('success')
                 ->requiresConfirmation()
@@ -174,9 +174,9 @@ class PlottingResource extends OperationalTaskResource
     {
         try {
             app(ReviewEntryAction::class)->execute($task, auth()->user(), $approved, $reason);
-            Notification::make()->title($approved ? 'Plotting disetujui' : 'Plotting dikembalikan untuk revisi')->success()->send();
+            Notification::make()->title($approved ? 'Persiapan data disetujui' : 'Persiapan data dikembalikan untuk diperbaiki')->success()->send();
         } catch (\Throwable $exception) {
-            Notification::make()->title('Review gagal')->body($exception->getMessage())->danger()->send();
+            Notification::make()->title('Pemeriksaan belum berhasil')->body($exception->getMessage())->danger()->send();
         }
     }
 

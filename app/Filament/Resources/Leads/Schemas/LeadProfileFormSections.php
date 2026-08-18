@@ -38,9 +38,9 @@ class LeadProfileFormSections
                 TextInput::make('address')->label('Alamat Lengkap')->placeholder('Jl. Contoh No. 1'),
                 TextInput::make('postal_code')->label('Kode Pos')->placeholder('Contoh: 60111'),
             ])->columns(2),
-            Section::make('Kontak PIC')->schema([
-                TextInput::make('pic_name')->label('Nama PIC / Penanggung Jawab')->placeholder('Contoh: Budi Santoso')->required(),
-                TextInput::make('pic_phone')->label('Nomor HP PIC')->placeholder('Contoh: 081234567890')->tel(),
+            Section::make('Kontak Penanggung Jawab')->schema([
+                TextInput::make('pic_name')->label('Nama Penanggung Jawab')->placeholder('Contoh: Budi Santoso')->required(),
+                TextInput::make('pic_phone')->label('Nomor HP Penanggung Jawab')->placeholder('Contoh: 081234567890')->tel(),
             ])->columns(1),
             Section::make('Informasi Penyelia Halal')->schema([
                 TextInput::make('penyelia_name')->label('Nama Penyelia'),

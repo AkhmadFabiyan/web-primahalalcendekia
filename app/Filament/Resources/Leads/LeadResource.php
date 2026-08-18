@@ -21,7 +21,11 @@ class LeadResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedMegaphone;
 
-    protected static ?string $navigationLabel = 'Leads';
+    protected static ?string $modelLabel = 'Calon Klien';
+
+    protected static ?string $pluralModelLabel = 'Calon Klien';
+
+    protected static ?string $navigationLabel = 'Calon Klien';
 
     protected static string|\UnitEnum|null $navigationGroup = 'Operasional';
 

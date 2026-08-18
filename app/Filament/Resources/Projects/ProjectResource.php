@@ -19,7 +19,12 @@ class ProjectResource extends Resource
     protected static ?string $model = Project::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBriefcase;
-    protected static string|\UnitEnum|null $navigationGroup = 'Operasional';
+
+    protected static string|\UnitEnum|null $navigationGroup = null;
+
+    protected static ?string $navigationLabel = 'Project';
+
+    protected static ?int $navigationSort = 3;
 
     public static function canCreate(): bool
     {
@@ -59,5 +64,3 @@ class ProjectResource extends Resource
             ]);
     }
 }
-
-

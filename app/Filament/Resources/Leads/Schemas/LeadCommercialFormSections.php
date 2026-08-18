@@ -6,6 +6,7 @@ use App\Enums\ClientType;
 use App\Enums\PackageType;
 use App\Enums\PaymentScheme;
 use App\Enums\ServiceType;
+use App\Filament\Forms\Components\RupiahInput;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Section;
@@ -43,10 +44,10 @@ class LeadCommercialFormSections
     private static function commercial(): Section
     {
         return Section::make('Komersial')->schema([
-            TextInput::make('client_nominal')->label('Nominal Klien')->placeholder('Contoh: 15000000')
-                ->required()->numeric()->prefix('Rp')->minValue(1),
-            TextInput::make('partner_nominal')->label('Nominal Mitra')->placeholder('Contoh: 2000000')
-                ->numeric()->prefix('Rp')->minValue(1)
+            RupiahInput::make('client_nominal')->label('Nominal Klien')->placeholder('Contoh: 15.000.000')
+                ->required()->minValue(1),
+            RupiahInput::make('partner_nominal')->label('Nominal Mitra')->placeholder('Contoh: 2.000.000')
+                ->minValue(1)
                 ->lte('client_nominal')
                 ->validationMessages([
                     'lte' => 'Nominal Mitra tidak boleh melebihi Nominal Klien.',

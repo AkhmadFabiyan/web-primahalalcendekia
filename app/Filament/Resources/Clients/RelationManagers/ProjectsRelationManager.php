@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Clients\RelationManagers;
 
+use App\Filament\Concerns\RefreshesOnRealtimeDataChange;
 use App\Filament\Resources\Projects\Schemas\ProjectInfolist;
 use App\Support\StatusColor;
 use Filament\Actions\ActionGroup;
@@ -14,6 +15,8 @@ use Filament\Tables\Table;
 
 class ProjectsRelationManager extends RelationManager
 {
+    use RefreshesOnRealtimeDataChange;
+
     protected static string $relationship = 'projects';
 
     public function form(Schema $schema): Schema
@@ -61,7 +64,7 @@ class ProjectsRelationManager extends RelationManager
             ->recordActions([
                 ActionGroup::make([
                     ViewAction::make()
-                        ->label('Buka Workspace')
+                        ->label('Buka Ruang Kerja')
                         ->schema(ProjectInfolist::components())
                         ->slideOver()
                         ->modalWidth(Width::ScreenTwoExtraLarge),

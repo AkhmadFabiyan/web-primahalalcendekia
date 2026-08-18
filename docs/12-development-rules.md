@@ -708,6 +708,18 @@ File Formulir Publik yang belum memiliki Project berada sementara pada `projects
 
 Invoice, bukti pembayaran, dan Sertifikat tidak boleh ditempatkan di cabang `documents`. Media lama yang masih memakai path numerik bawaan Media Library tetap dapat dibaca melalui fallback legacy agar perubahan layout tidak memutus file historis.
 
+Media landing page bukan media bisnis Client/Project. Media tersebut dimiliki record singleton `LandingPage` dan menggunakan root berikut:
+
+```text
+landing/
+├── application-logo/
+├── hero/
+├── client-logos/
+└── gallery/
+```
+
+Hero merupakan single-file collection. Logo klien dan galeri merupakan multiple-file collection yang memakai urutan bawaan Spatie Media Library. Landing page boleh memakai aset statis bawaan hanya sebagai fallback ketika Hero atau Galeri belum dikelola dari dashboard.
+
 ---
 
 ## Tag

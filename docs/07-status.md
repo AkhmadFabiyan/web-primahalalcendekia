@@ -48,8 +48,8 @@ Digunakan sebelum Project dibuat.
 
 | Kode Enum | Label UI | Keterangan |
 |----------|----------|----------------|
-| `DRAFT` | Draft | Lead baru dibuat atau masih menunggu approval pembayaran termin pertama |
-| `DEAL` | Deal | Pembayaran termin pertama telah di-approve dan Lead berhasil menjadi Klien |
+| `DRAFT` | Draf | Lead baru dibuat atau masih menunggu approval pembayaran termin pertama |
+| `DEAL` | Menjadi Klien | Pembayaran termin pertama telah di-approve dan Lead berhasil menjadi Klien |
 | `CANCELLED` | Batal | Lead dibatalkan |
 
 Rule
@@ -302,7 +302,7 @@ Status pembayaran Project dihitung berdasarkan Invoice wajib komersial dan Invoi
 
 | Kode Enum | Label UI | Keterangan |
 |----------|----------|----------------|
-| `DRAFT` | Draft | Belum dikirim |
+| `DRAFT` | Draf | Belum dikirim |
 | `PUBLISHED` | Diterbitkan | Sudah dikirim |
 | `PARTIAL` | Sebagian | Dibayar sebagian |
 | `PAID` | Lunas | Sudah lunas |

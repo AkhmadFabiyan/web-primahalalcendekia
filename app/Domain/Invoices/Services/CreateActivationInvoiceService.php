@@ -26,7 +26,7 @@ class CreateActivationInvoiceService
             $lockedLead = Lead::query()->lockForUpdate()->findOrFail($lead->id);
 
             if ($lockedLead->status !== LeadStatus::DRAFT) {
-                throw new \Exception('Lead must be in DRAFT status to create Activation Invoice.');
+                throw new \Exception('Invoice hanya dapat disiapkan saat calon klien masih berstatus Draf.');
             }
 
             // Validate completeness of commercial data
@@ -35,12 +35,12 @@ class CreateActivationInvoiceService
                 'client_nominal', 'payment_scheme', 'installment_count',
             ] as $requiredField) {
                 if (blank($lockedLead->{$requiredField})) {
-                    throw new \InvalidArgumentException("Data Lead {$requiredField} wajib diisi sebelum tagihan dibuat.");
+                    throw new \InvalidArgumentException('Data calon klien belum lengkap. Lengkapi data wajib sebelum membuat tagihan.');
                 }
             }
 
             if ((float) $lockedLead->client_nominal <= 0) {
-                throw new \InvalidArgumentException('Nominal Client wajib lebih dari nol.');
+                throw new \InvalidArgumentException('Nominal Klien wajib lebih dari nol.');
             }
 
             if ($lockedLead->client_type === ClientType::PARTNER) {
@@ -49,7 +49,7 @@ class CreateActivationInvoiceService
                 }
 
                 if ((float) $lockedLead->partner_nominal > (float) $lockedLead->client_nominal) {
-                    throw new \InvalidArgumentException('Nominal Mitra tidak boleh melebihi Nominal Client.');
+                    throw new \InvalidArgumentException('Nominal Mitra tidak boleh melebihi Nominal Klien.');
                 }
 
             }

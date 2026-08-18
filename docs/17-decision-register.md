@@ -212,6 +212,8 @@ Tabel worklist menyediakan kolom khusus **Invoice LPH / Negara** dan **Sertifika
 
 **Amendment tampilan DR-018:** worklist Dokumen & Sertifikasi memakai satu baris task terbaru per Project. Tabel utama hanya menampilkan ringkasan kelengkapan pada kolom **Dokumen**. Seluruh Document Type aktif kategori `CLIENT_REQUIREMENT`, status, versi aktif, file, dan action Upload/Revisi tersedia di drawer **Kelola Dokumen** yang dibuka dari ringkasan tersebut. Daftar dinamis mengikuti master Document Type serta menggabungkan file Formulir Publik dengan upload Admin. Kolom Invoice LPH/Negara dan Sertifikat menampilkan status lintas tahap pada baris Project yang sama; ketentuan placeholder per baris `task_type` pada keputusan awal DR-018 tidak lagi berlaku.
 
+**Amendment kontrol proses DR-018:** Task operasional berstatus `TODO` hanya menyediakan **Mulai Proses** dan fungsi baca. Action mutasi wajib menunggu `IN_PROGRESS`, Permission Shield, dan PIC aktif. Action unggah Sertifikat tidak lagi membuat atau mengklaim Task otomatis. Pengunggahan satu jenis dokumen maupun unggah massal dibuka dari drawer **Kelola Dokumen** dan tidak diulang pada menu titik tiga.
+
 - [ ] Enum/constant dan database constraint sesuai keputusan.
 - [ ] Policy serta query scope menolak akses melalui URL langsung.
 - [ ] Sidebar tidak merender menu generik Task/Tugas.

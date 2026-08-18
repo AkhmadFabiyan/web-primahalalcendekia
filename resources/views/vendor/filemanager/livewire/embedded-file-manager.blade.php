@@ -45,13 +45,13 @@
             {{-- Controls --}}
             <div class="flex items-center gap-2">
                 @if(!$this->isReadOnly())
-                    {{-- New Folder Button --}}
+                    {{-- Folder Baru Button --}}
                     <x-filament::button
                         x-on:click="$dispatch('open-modal', { id: 'embedded-create-folder-modal-{{ $this->getId() }}' })"
                         size="xs"
                         icon="heroicon-o-folder-plus"
                     >
-                        New Folder
+                        Folder Baru
                     </x-filament::button>
 
                     {{-- Upload Button --}}
@@ -60,7 +60,7 @@
                         size="xs"
                         icon="heroicon-o-arrow-up-tray"
                     >
-                        Upload
+                        Unggah
                     </x-filament::button>
                 @endif
 
@@ -71,9 +71,9 @@
                         size="xs"
                         color="gray"
                         icon="heroicon-o-x-mark"
-                        title="Clear selection"
+                        title="Hapus pilihan"
                     >
-                        Clear ({{ count($selectedItems) }})
+                        Hapus Pilihan ({{ count($selectedItems) }})
                     </x-filament::button>
                 @endif
 
@@ -83,7 +83,7 @@
                     size="xs"
                     color="gray"
                     icon="heroicon-o-arrow-path"
-                    title="Refresh"
+                    title="Muat ulang"
                 />
 
                 {{-- View Mode Toggle --}}
@@ -91,14 +91,14 @@
                     <button type="button"
                         x-on:click="$wire.setViewMode('grid')"
                         class="p-1 rounded {{ $viewMode === 'grid' ? 'bg-white dark:bg-gray-700 shadow-sm' : '' }}"
-                        title="Grid view"
+                        title="Tampilan kartu"
                     >
                         {!! FileManagerIcon::Squares2x2->render('w-3.5 h-3.5') !!}
                     </button>
                     <button type="button"
                         x-on:click="$wire.setViewMode('list')"
                         class="p-1 rounded {{ $viewMode === 'list' ? 'bg-white dark:bg-gray-700 shadow-sm' : '' }}"
-                        title="List view"
+                        title="Tampilan daftar"
                     >
                         {!! FileManagerIcon::ListBullet->render('w-3.5 h-3.5') !!}
                     </button>
@@ -149,7 +149,7 @@
                                     <button type="button"
                                         x-on:click.stop="$dispatch('open-modal', { id: 'embedded-create-folder-modal-{{ $this->getId() }}' })"
                                         class="p-0.5 rounded hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
-                                        title="Add folder"
+                                        title="Tambah folder"
                                     >
                                         {!! FileManagerIcon::FolderPlus->render('w-3 h-3') !!}
                                     </button>
@@ -170,22 +170,22 @@
                     {{-- Empty State --}}
                     <div class="flex flex-col items-center justify-center h-full">
                         {!! FileManagerIcon::FolderOpen->render('w-12 h-12 text-gray-400 dark:text-gray-500 mb-3') !!}
-                        <p class="text-sm text-gray-600 dark:text-gray-400">This folder is empty</p>
-                        <p class="text-xs text-gray-500 dark:text-gray-500">Create a folder or upload files to get started</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">Folder ini masih kosong</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-500">Buat folder atau unggah file untuk memulai.</p>
                     </div>
                 @else
                     {{-- Bulk Selection Management (only for non-read-only mode) --}}
                     @if(!$this->isReadOnly())
                         <div class="flex items-center justify-between rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-3 py-2 mb-3">
                             <div class="flex items-center gap-2">
-                                {{-- Select All / Deselect All --}}
+                                {{-- Pilih Semua / Batalkan Semua Pilihan --}}
                                 @if($this->allSelected())
                                     <button type="button"
                                         x-on:click="$wire.clearSelection()"
                                         class="flex items-center gap-1.5 text-xs font-medium text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
                                     >
                                         {!! FileManagerIcon::XMark->render('w-3.5 h-3.5') !!}
-                                        <span>Deselect All</span>
+                                        <span>Batalkan Semua Pilihan</span>
                                     </button>
                                 @else
                                     <button type="button"
@@ -193,13 +193,13 @@
                                         class="flex items-center gap-1.5 text-xs font-medium text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
                                     >
                                         {!! FileManagerIcon::CheckCircle->render('w-3.5 h-3.5') !!}
-                                        <span>Select All</span>
+                                        <span>Pilih Semua</span>
                                     </button>
                                 @endif
 
                                 @if(count($selectedItems) > 0)
                                     <span class="text-xs text-gray-500 dark:text-gray-400">
-                                        {{ count($selectedItems) }} selected
+                                        {{ count($selectedItems) }} dipilih
                                     </span>
 
                                     <div class="h-3 w-px bg-gray-300 dark:bg-gray-600"></div>
@@ -210,7 +210,7 @@
                                         class="flex items-center gap-1.5 text-xs font-medium text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
                                     >
                                         {!! FileManagerIcon::ArrowRightCircle->render('w-3.5 h-3.5') !!}
-                                        <span>Move</span>
+                                        <span>Pindahkan</span>
                                     </button>
                                 @endif
                             </div>
@@ -219,11 +219,11 @@
                                 @if(count($selectedItems) > 0)
                                     {{-- Delete Selected --}}
                                     <button type="button"
-                                        x-on:click="if(confirm('Are you sure you want to delete {{ count($selectedItems) }} item(s)?')) $wire.deleteSelected()"
+                                        x-on:click="if(confirm('Yakin ingin menghapus {{ count($selectedItems) }} item terpilih?')) $wire.deleteSelected()"
                                         class="flex items-center gap-1.5 text-xs font-medium text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 transition-colors"
                                     >
                                         {!! FileManagerIcon::Trash->render('w-3.5 h-3.5') !!}
-                                        <span>Delete</span>
+                                        <span>Hapus</span>
                                     </button>
                                 @endif
                             </div>
@@ -251,17 +251,17 @@
 
     {{-- Write-operation modals (only render for non-read-only mode) --}}
     @if(!$this->isReadOnly())
-    {{-- Create Folder Modal --}}
+    {{-- Buat Folder Modal --}}
     <x-filament::modal id="embedded-create-folder-modal-{{ $this->getId() }}" width="md">
-        <x-slot name="heading">Create New Folder</x-slot>
-        <x-slot name="description">Enter a name for your new folder</x-slot>
+        <x-slot name="heading">Buat Folder Baru</x-slot>
+        <x-slot name="description">Masukkan nama folder baru.</x-slot>
 
         <div class="space-y-4">
             <x-filament::input.wrapper>
                 <x-filament::input
                     type="text"
                     wire:model.live="newFolderName"
-                    placeholder="My Videos"
+                    placeholder="Contoh: Dokumen Klien"
                     wire:keydown.enter="createFolder"
                     autofocus
                 />
@@ -273,10 +273,10 @@
                 x-on:click="$dispatch('close-modal', { id: 'embedded-create-folder-modal-{{ $this->getId() }}' })"
                 color="gray"
             >
-                Cancel
+                Batal
             </x-filament::button>
             <x-filament::button x-on:click="$wire.createFolder()">
-                Create Folder
+                Buat Folder
             </x-filament::button>
         </x-slot>
     </x-filament::modal>
@@ -285,12 +285,12 @@
     <x-filament::modal id="embedded-move-modal-{{ $this->getId() }}" width="md">
         <x-slot name="heading">
             @if(count($itemsToMove) > 0)
-                Move {{ count($itemsToMove) }} Item(s)
+                Pindahkan {{ count($itemsToMove) }} item
             @else
-                Move to Folder
+                Pindahkan ke Folder
             @endif
         </x-slot>
-        <x-slot name="description">Select a destination folder</x-slot>
+        <x-slot name="description">Pilih folder tujuan.</x-slot>
 
         <div class="max-h-64 overflow-y-auto rounded-md border border-gray-200 dark:border-gray-700 p-2">
             <button type="button"
@@ -298,7 +298,7 @@
                 class="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors hover:bg-gray-100 dark:hover:bg-gray-800 {{ $moveTargetPath === null ? 'bg-primary-50 dark:bg-primary-900/20 text-primary-600' : '' }}"
             >
                 {!! FileManagerIcon::Folder->render('w-4 h-4') !!}
-                <span>Root</span>
+                <span>Semua File</span>
             </button>
 
             @foreach($this->allFolders as $folder)
@@ -329,28 +329,28 @@
                 x-on:click="$dispatch('close-modal', { id: 'embedded-move-modal-{{ $this->getId() }}' })"
                 color="gray"
             >
-                Cancel
+                Batal
             </x-filament::button>
             @if(count($itemsToMove) > 0)
                 <x-filament::button x-on:click="$wire.moveSelected()">
-                    Move {{ count($itemsToMove) }} Item(s)
+                    Pindahkan {{ count($itemsToMove) }} item
                 </x-filament::button>
             @else
                 <x-filament::button x-on:click="$wire.moveItem()">
-                    Move Here
+                    Pindahkan ke Sini
                 </x-filament::button>
             @endif
         </x-slot>
     </x-filament::modal>
 
-    {{-- Create Subfolder Modal --}}
+    {{-- Buat Subfolder Modal --}}
     <x-filament::modal id="embedded-subfolder-modal-{{ $this->getId() }}" width="md">
-        <x-slot name="heading">Create Subfolder</x-slot>
+        <x-slot name="heading">Buat Subfolder</x-slot>
         <x-slot name="description">
             @if($this->subfolderParent)
-                Create a new folder inside "{{ $this->subfolderParent->getName() }}"
+                Buat folder baru di dalam "{{ $this->subfolderParent->getName() }}"
             @else
-                Enter a name for your new subfolder
+                Masukkan nama subfolder baru.
             @endif
         </x-slot>
 
@@ -359,7 +359,7 @@
                 <x-filament::input
                     type="text"
                     wire:model.live="subfolderName"
-                    placeholder="New Folder"
+                    placeholder="Folder Baru"
                     wire:keydown.enter="createSubfolder"
                     autofocus
                 />
@@ -371,22 +371,22 @@
                 x-on:click="$dispatch('close-modal', { id: 'embedded-subfolder-modal-{{ $this->getId() }}' })"
                 color="gray"
             >
-                Cancel
+                Batal
             </x-filament::button>
             <x-filament::button x-on:click="$wire.createSubfolder()">
-                Create Subfolder
+                Buat Subfolder
             </x-filament::button>
         </x-slot>
     </x-filament::modal>
 
-    {{-- Rename Item Modal --}}
+    {{-- Ubah Nama Item Modal --}}
     <x-filament::modal id="embedded-rename-modal-{{ $this->getId() }}" width="md">
-        <x-slot name="heading">Rename Item</x-slot>
+        <x-slot name="heading">Ubah Nama Item</x-slot>
         <x-slot name="description">
             @if($this->itemToRename)
-                Rename "{{ $this->itemToRename->getName() }}"
+                Ubah nama "{{ $this->itemToRename->getName() }}"
             @else
-                Enter a new name for this item
+                Masukkan nama baru untuk item ini.
             @endif
         </x-slot>
 
@@ -395,7 +395,7 @@
                 <x-filament::input
                     type="text"
                     wire:model.live="renameItemName"
-                    placeholder="New name"
+                    placeholder="Nama baru"
                     wire:keydown.enter="renameItem"
                     autofocus
                 />
@@ -407,25 +407,25 @@
                 x-on:click="$dispatch('close-modal', { id: 'embedded-rename-modal-{{ $this->getId() }}' })"
                 color="gray"
             >
-                Cancel
+                Batal
             </x-filament::button>
             <x-filament::button x-on:click="$wire.renameItem()">
-                Rename
+                Ubah Nama
             </x-filament::button>
         </x-slot>
     </x-filament::modal>
 
-    {{-- Upload Files Modal --}}
+    {{-- Unggah File Modal --}}
     <x-filament::modal id="embedded-upload-modal-{{ $this->getId() }}" width="lg">
-        <x-slot name="heading">Upload Files</x-slot>
+        <x-slot name="heading">Unggah File</x-slot>
         <x-slot name="description">
             @php
                 $maxSizeMB = round(config('filemanager.upload.max_file_size', 102400) / 1024, 0);
             @endphp
             @if($this->supportsMultipleUploads())
-                Select one or more files to upload (max {{ $maxSizeMB }}MB per file)
+                Pilih satu atau beberapa file untuk diunggah (maksimal {{ $maxSizeMB }}MB per file)
             @else
-                Select a file to upload (max {{ $maxSizeMB }}MB)
+                Pilih satu file untuk diunggah (maksimal {{ $maxSizeMB }}MB)
             @endif
         </x-slot>
 
@@ -452,25 +452,25 @@
                 <div class="space-y-2" wire:loading.remove wire:target="uploadedFiles">
                     {!! FileManagerIcon::CloudArrowUp->render('w-10 h-10 mx-auto text-gray-400 dark:text-gray-500') !!}
                     <p class="text-sm text-gray-600 dark:text-gray-400">
-                        <span class="font-medium text-primary-600 dark:text-primary-400">Click to upload</span>
-                        or drag and drop
+                        <span class="font-medium text-primary-600 dark:text-primary-400">Klik untuk memilih file</span>
+                        atau tarik file ke area ini
                     </p>
                     @if(!$this->supportsMultipleUploads())
                         <p class="text-xs text-warning-600 dark:text-warning-400">
-                            One file at a time (S3 storage limitation)
+                            Unggah satu file setiap kali karena batasan penyimpanan S3.
                         </p>
                     @endif
                 </div>
                 <div class="space-y-2" wire:loading wire:target="uploadedFiles">
                     <div class="w-10 h-10 mx-auto border-4 border-primary-500 border-t-transparent rounded-full animate-spin"></div>
-                    <p class="text-sm font-medium text-primary-600 dark:text-primary-400">Processing files...</p>
+                    <p class="text-sm font-medium text-primary-600 dark:text-primary-400">Menyiapkan file...</p>
                 </div>
             </div>
 
             @if(count($uploadedFiles) > 0)
                 <div class="space-y-2">
                     <p class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                        {{ count($uploadedFiles) }} file(s) ready to upload:
+                        {{ count($uploadedFiles) }} file siap diunggah:
                     </p>
                     <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1 max-h-24 overflow-y-auto">
                         @foreach($uploadedFiles as $file)
@@ -490,7 +490,7 @@
                 x-on:click="$wire.clearUploadedFiles(); $dispatch('close-modal', { id: 'embedded-upload-modal-{{ $this->getId() }}' })"
                 color="gray"
             >
-                Cancel
+                Batal
             </x-filament::button>
             <x-filament::button
                 x-on:click="$wire.uploadFiles()"
@@ -500,13 +500,13 @@
             >
                 <span wire:loading.remove wire:target="uploadedFiles, uploadFiles">
                     @if(count($uploadedFiles) > 0)
-                        Upload {{ count($uploadedFiles) }} File(s)
+                        Unggah {{ count($uploadedFiles) }} file
                     @else
-                        Select Files First
+                        Pilih File Terlebih Dahulu
                     @endif
                 </span>
-                <span wire:loading wire:target="uploadedFiles">Processing...</span>
-                <span wire:loading wire:target="uploadFiles">Uploading...</span>
+                <span wire:loading wire:target="uploadedFiles">Menyiapkan...</span>
+                <span wire:loading wire:target="uploadFiles">Sedang mengunggah...</span>
             </x-filament::button>
         </x-slot>
     </x-filament::modal>
@@ -575,7 +575,7 @@
                                 size="sm"
                                 icon="heroicon-o-arrow-down-tray"
                             >
-                                Download
+                                Unduh
                             </x-filament::button>
                         @endif
                         @if(!$this->isReadOnly())
@@ -585,7 +585,7 @@
                                 size="sm"
                                 icon="heroicon-o-arrow-right-circle"
                             >
-                                Move
+                                Pindahkan
                             </x-filament::button>
                             <x-filament::button
                                 x-on:click="$wire.openRenameDialog({{ json_encode($previewItem->getIdentifier()) }})"
@@ -593,14 +593,14 @@
                                 size="sm"
                                 icon="heroicon-o-pencil"
                             >
-                                Rename
+                                Ubah Nama
                             </x-filament::button>
                         @endif
                     </div>
                     <x-filament::button
                         x-on:click="$dispatch('close-modal', { id: 'embedded-preview-modal-{{ $this->getId() }}' })"
                     >
-                        Close
+                        Tutup
                     </x-filament::button>
                 </div>
             </x-slot>

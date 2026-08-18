@@ -74,9 +74,88 @@
         box-shadow: 0 4px 20px rgba(91, 33, 182, 0.15) !important;
     }
     /* Logo in Topbar */
-    .fi-topbar .fi-logo,
-    .fi-topbar .fi-logo * {
+    .phc-brand-lockup {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.625rem;
+        height: auto !important;
+        min-width: 0;
+        text-decoration: none;
+    }
+    .phc-brand-mark {
+        display: grid;
+        width: 2.75rem;
+        height: 2.75rem;
+        flex: 0 0 2.75rem;
+        place-items: center;
+        overflow: hidden;
+        border: 1px solid rgba(109, 40, 217, 0.12);
+        border-radius: 0.75rem;
+        background: #ffffff;
+        padding: 0.15rem;
+        box-shadow: 0 6px 16px -10px rgba(46, 16, 101, 0.65);
+    }
+    .phc-brand-mark-image {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+    .phc-brand-copy {
+        display: flex;
+        min-width: 0;
+        align-items: baseline;
+        gap: 0.3rem;
+        line-height: 1;
+        white-space: nowrap;
+    }
+    .phc-brand-name {
+        color: var(--color-primary-700);
+        font-size: 1.125rem !important;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+    }
+    .phc-brand-accent {
+        color: var(--color-gold-600);
+        font-size: 1.125rem !important;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1;
+        white-space: nowrap;
+    }
+    .fi-topbar .phc-brand-mark {
+        border-color: rgba(255, 255, 255, 0.28);
+        box-shadow: 0 8px 18px -11px rgba(23, 8, 49, 0.9);
+    }
+    .fi-topbar .phc-brand-name {
         color: #ffffff !important;
+    }
+    .fi-topbar .phc-brand-accent {
+        color: #facc15 !important;
+    }
+    .fi-topbar .phc-brand-lockup:hover .phc-brand-mark {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 20px -11px rgba(23, 8, 49, 0.95);
+    }
+    .phc-brand-mark {
+        transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+    @media (max-width: 639px) {
+        .phc-brand-lockup {
+            gap: 0.5rem;
+        }
+        .phc-brand-mark {
+            width: 2.5rem;
+            height: 2.5rem;
+            flex-basis: 2.5rem;
+        }
+        .phc-brand-name {
+            font-size: 1rem !important;
+        }
+        .phc-brand-accent {
+            font-size: 1rem !important;
+        }
     }
     /* Icons and standard texts in Topbar */
     .fi-topbar .fi-icon-btn,

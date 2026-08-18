@@ -180,7 +180,7 @@ Ketika pembayaran aktivasi pertama disetujui dan Project dibentuk, file yang sud
 
 Dokumen hasil sinkronisasi langsung dihitung sebagai dokumen yang sudah terisi. Admin Perusahaan hanya mengunggah jenis dokumen yang masih kurang.
 
-Satu kali upload dapat berisi beberapa file untuk satu Document Type dan disimpan sebagai satu versi. Admin dapat mengunggah ulang jenis dokumen yang sudah tersedia; seluruh file pada upload ulang menjadi versi aktif baru, menyimpan `uploaded_at`, mengubah versi aktif sebelumnya menjadi `REPLACED`, dan tidak menghapus file versi sebelumnya. Seluruh file pada seluruh versi harus dapat dilihat dan diunduh dari riwayat dokumen Project.
+Satu kali submit pada workspace dapat mengunggah beberapa Document Type sekaligus tanpa memilih dan menyimpan jenis dokumen satu per satu. Setiap slot Document Type dapat berisi beberapa file dan tetap disimpan sebagai satu versi tersendiri untuk jenis tersebut. Admin juga dapat mengunggah ulang satu jenis dokumen secara langsung; seluruh file pada upload ulang menjadi versi aktif baru, menyimpan `uploaded_at`, mengubah versi aktif sebelumnya menjadi `REPLACED`, dan tidak menghapus file versi sebelumnya. Seluruh file pada seluruh versi harus dapat dilihat dan diunduh dari riwayat dokumen Project.
 
 Task yang dibentuk menggunakan satu `DOCUMENT_UPLOAD` berlabel **Upload Dokumen & Akun SIHALAL**. Task yang sama juga memuat form kredensial SIHALAL; tidak dibuat task `SIHALAL_CREDENTIAL_ENTRY` baru.
 

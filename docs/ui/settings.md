@@ -6,7 +6,7 @@ Dokumen ini menjelaskan halaman **Settings** pada PHC System.
 
 Halaman Settings digunakan untuk mengelola konfigurasi sistem, master data, pengguna, role, dan preferensi aplikasi.
 
-Halaman ini hanya dapat diakses oleh pengguna yang memiliki hak administrasi.
+Halaman ini hanya dapat diakses oleh pengguna yang memiliki permission sesuai modul pengaturan.
 
 Dokumen ini hanya menjelaskan antarmuka (UI) dan pengalaman pengguna (UX).
 
@@ -55,11 +55,9 @@ Halaman ini tidak digunakan untuk operasional Project.
 
 # Hak Akses
 
-Role yang dapat mengakses:
+Akses tidak ditentukan dari nama Role. Administrator menetapkan permission melalui Filament Shield.
 
-- Super Admin
-
-Role lain tidak memiliki akses ke halaman Settings.
+Khusus halaman **System Preference**, pengguna membutuhkan `Manage:SystemPreference`. Permission `Override:Workflow` tetap menjadi akses override untuk kompatibilitas administrator lama.
 
 ---
 
@@ -237,11 +235,26 @@ Master Partner ditampilkan sebagai data terpisah untuk Client bertipe Mitra dan 
 Konfigurasi umum:
 
 - Nama Aplikasi
-- Logo
+- Logo halaman depan
 - Timezone
 - Bahasa
 - Format Tanggal
 - Format Nomor
+
+Halaman **System Preference** juga menjadi pusat pengelolaan media landing page dan menggunakan tab berikut:
+
+1. **Umum** untuk preferensi aplikasi.
+2. **Hero Landing Page** untuk satu gambar utama.
+3. **Logo Klien** untuk kumpulan logo yang dapat diurutkan.
+4. **Galeri Dokumentasi** untuk kumpulan foto dokumentasi yang dapat diurutkan.
+
+Unggahan memakai komponen Filament Spatie Media Library. Perubahan media langsung mengganti konten publik setelah tombol **Simpan Perubahan** ditekan. Hero dan galeri memakai aset bawaan saat belum ada media dashboard. Bagian logo klien disembunyikan apabila belum ada logo aktif agar landing page tidak menampilkan placeholder palsu.
+
+Branding panel dashboard tidak mengambil data dari System Preference. Panel selalu menampilkan logo dashboard internal dan nama **Prima Halal Cendekia**; seluruh media pada halaman ini hanya mengatur halaman depan. Judul browser halaman utama panel adalah **Dashboard - Prima Halal Cendekia**.
+
+Daftar Klien Tersertifikasi pada `/klien` tidak dikelola manual dari System Preference. Daftar tersebut tetap diturunkan otomatis dari Certificate dan Client agar tidak menduplikasi data operasional.
+
+Hak akses halaman dan penyimpanan dikendalikan Permission Shield `Manage:SystemPreference`, bukan pemeriksaan nama Role. `Override:Workflow` tetap menjadi jalur override Super Admin untuk kompatibilitas data permission lama.
 
 ---
 

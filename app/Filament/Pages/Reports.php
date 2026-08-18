@@ -19,13 +19,13 @@ class Reports extends Page
 {
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedChartBar;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Monitoring';
+    protected static string|UnitEnum|null $navigationGroup = 'Pemantauan';
 
     protected static ?string $navigationLabel = 'Laporan';
 
     protected static ?string $title = 'Laporan';
 
-    protected static ?int $navigationSort = 90;
+    protected static ?int $navigationSort = 1;
 
     protected string $view = 'filament.pages.reports';
 

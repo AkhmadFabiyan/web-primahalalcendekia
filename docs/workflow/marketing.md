@@ -178,7 +178,19 @@ Status Lead menjadi:
 
 Batal
 
-Lead tidak dapat diproses lebih lanjut.
+Pembatalan hanya dapat dilakukan ketika Lead masih Draft dan alasan pembatalan wajib dicatat.
+
+Sistem menjalankan pembatalan dalam satu transaksi:
+
+- status Lead menjadi Batal;
+- seluruh Invoice Klien dan Invoice Mitra yang belum lunas menjadi Dibatalkan;
+- Payment yang masih Menunggu Verifikasi menjadi Ditolak dengan alasan pembatalan;
+- Payment yang sudah Terverifikasi atau Ditolak, file, activity log, dan ID Klien yang telah dicadangkan tetap dipertahankan sebagai histori audit;
+- tautan Formulir Publik tidak dapat digunakan kembali.
+
+Lead Draft yang valid belum memiliki Project. Jika Lead sudah terhubung ke Project atau memiliki Invoice Lunas, action Batal pada modul Leads wajib ditolak agar pembatalannya ditangani oleh workflow terkait.
+
+Setelah transaksi berhasil, Lead tidak dapat diproses lebih lanjut.
 
 ---
 

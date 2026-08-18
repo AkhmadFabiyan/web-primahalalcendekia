@@ -26,15 +26,30 @@
             {{ $logo }}
         </div>
     @elseif (filled($logo))
-        <img
-            alt="{{ __('filament-panels::layout.logo.alt', ['name' => $brandName]) }}"
-            src="{{ $logo }}"
+        <div
             {{
                 $attributes
-                    ->class([$getLogoClasses($isDarkMode)])
-                    ->style([$logoStyles])
+                    ->class([
+                        $getLogoClasses($isDarkMode),
+                        'phc-brand-lockup',
+                    ])
             }}
-        />
+        >
+            <span class="phc-brand-mark" aria-hidden="true">
+                <img
+                    alt=""
+                    src="{{ $logo }}"
+                    class="phc-brand-mark-image"
+                />
+            </span>
+
+            <span class="phc-brand-copy">
+                <span class="phc-brand-name">Prima Halal</span>
+                <span class="phc-brand-accent">Cendekia</span>
+            </span>
+
+            <span class="fi-sr-only">{{ $brandName }}</span>
+        </div>
     @else
         <div
             {{

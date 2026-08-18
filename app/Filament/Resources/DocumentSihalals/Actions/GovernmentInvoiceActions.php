@@ -6,6 +6,7 @@ use App\Domain\Projects\Actions\SaveGovernmentInvoiceAction;
 use App\Domain\Workflow\Actions\AdvancePostAuditStatusAction;
 use App\Enums\AuditorStatus;
 use App\Enums\TaskType;
+use App\Filament\Forms\Components\RupiahInput;
 use App\Models\Task;
 use Filament\Actions\Action;
 use Filament\Forms\Components\DatePicker;
@@ -48,7 +49,7 @@ class GovernmentInvoiceActions
                 TextInput::make('invoice_number')->label('Nomor Invoice')->required(),
                 DatePicker::make('issued_at')->label('Tanggal Terbit')->required(),
                 DatePicker::make('due_date')->label('Jatuh Tempo')->required(),
-                TextInput::make('subtotal')->label('Nominal')->numeric()->minValue(1)->required(),
+                RupiahInput::make('subtotal')->label('Nominal')->minValue(1)->required(),
                 FileUpload::make('file')
                     ->label('File Invoice Resmi')
                     ->helperText('Unggah file asli yang diterbitkan oleh LPH/BPJPH/Pemerintah. Sistem tidak membuat ulang invoice ini.')

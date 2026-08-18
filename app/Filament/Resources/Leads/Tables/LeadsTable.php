@@ -2,17 +2,21 @@
 
 namespace App\Filament\Resources\Leads\Tables;
 
+use App\Domain\Leads\Actions\CancelLeadAction;
 use App\Enums\ClientType;
 use App\Enums\InvoiceStatus;
 use App\Enums\LeadStatus;
 use App\Filament\Resources\Leads\Schemas\LeadForm;
 use App\Models\Lead;
+use App\Support\DateFormat;
 use App\Support\StatusColor;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\Textarea;
+use Filament\Notifications\Notification;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\Filter;
@@ -29,18 +33,12 @@ class LeadsTable
             ->defaultSort('created_at', 'desc')
             ->columns([
                 TextColumn::make('row_number')
-                    ->label('No')
+                    ->label('No.')
                     ->rowIndex(),
                 TextColumn::make('created_at')
-                    ->label('Tanggal Masuk')->date()
+                    ->label('Tanggal Masuk')
+                    ->formatStateUsing(fn ($state): ?string => DateFormat::date($state))
                     ->sortable(),
-                TextColumn::make('lead_number')
-                    ->label('ID Lead')
-                    ->searchable()
-                    ->sortable()
-                    ->copyable()
-                    ->weight('bold')
-                    ->color('primary'),
                 TextColumn::make('client.business_id')
                     ->label('ID Klien')
                     ->getStateUsing(fn (Lead $record): ?string => $record->display_client_id)
@@ -51,42 +49,35 @@ class LeadsTable
                     ->label('Nama Perusahaan')
                     ->searchable()
                     ->sortable(),
-                TextColumn::make('pic_name')
-                    ->label('PIC')
-                    ->searchable(),
-                TextColumn::make('pic_phone')
-                    ->label('Nomor HP PIC')
-                    ->searchable(),
+                TextColumn::make('service_type')
+                    ->label('Layanan')
+                    ->badge()
+                    ->sortable(),
                 TextColumn::make('client_type')
                     ->label('Tipe Klien')
                     ->badge()
                     ->sortable(),
-                TextColumn::make('service_type')
-                    ->label('Layanan')
+                TextColumn::make('marketing.name')
+                    ->label('Tim Marketing')
+                    ->searchable()
+                    ->sortable(),
+                TextColumn::make('form_status')
+                    ->label('Formulir Pendaftaran')
                     ->badge()
+                    ->formatStateUsing(fn (?string $state): string => match ($state) {
+                        'SUBMITTED' => 'Sudah lengkap',
+                        default => 'Belum lengkap',
+                    })
+                    ->color(fn ($state): string => StatusColor::for($state))
                     ->sortable(),
                 TextColumn::make('client_nominal')
                     ->label('Nominal Klien')
                     ->money('IDR')
                     ->sortable(),
-                TextColumn::make('marketing.name')
-                    ->label('Marketing')
-                    ->searchable()
-                    ->sortable(),
-                TextColumn::make('status')
-                    ->label('Status')
-                    ->badge()
-                    ->color(fn ($state): string => StatusColor::for($state))
-                    ->sortable(),
-                TextColumn::make('form_status')
-                    ->label('Formulir Publik')
-                    ->badge()
-                    ->color(fn ($state): string => StatusColor::for($state))
-                    ->sortable(),
                 TextColumn::make('activationInvoice.status')
                     ->label('Invoice Aktivasi')
                     ->badge()
-                    ->placeholder('Draft — belum dibuat Finance')
+                    ->placeholder('Draf — belum disiapkan tim Keuangan')
                     ->color(fn ($state): string => StatusColor::for($state ?? 'DRAFT'))
                     ->url(fn (Lead $record): ?string => $record->activationInvoice
                         && in_array($record->activationInvoice->status, [InvoiceStatus::PUBLISHED, InvoiceStatus::PARTIAL, InvoiceStatus::PAID], true)
@@ -94,13 +85,23 @@ class LeadsTable
                             : null)
                     ->openUrlInNewTab()
                     ->sortable(),
+                TextColumn::make('activationInvoice.paid_at')
+                    ->label('Tanggal Pembayaran')
+                    ->formatStateUsing(fn ($state): ?string => DateFormat::date($state))
+                    ->placeholder('—')
+                    ->sortable(),
+                TextColumn::make('status')
+                    ->label('Status Lead')
+                    ->badge()
+                    ->color(fn ($state): string => StatusColor::for($state))
+                    ->sortable(),
             ])
             ->filters([
                 SelectFilter::make('status')
                     ->label('Status')
                     ->options(LeadStatus::class),
                 SelectFilter::make('marketing_id')
-                    ->label('Marketing')
+                    ->label('Tim Marketing')
                     ->relationship('marketing', 'name', fn ($query) => $query->whereHas('roles', fn ($roleQuery) => $roleQuery->where('name', 'Marketing'))),
                 SelectFilter::make('client_type')
                     ->label('Tipe Klien')
@@ -160,7 +161,7 @@ class LeadsTable
                                             .success()
                                             .send();
                                     } catch (error) {
-                                        window.prompt('Salin link formulir berikut:', url);
+                                        window.prompt('Salin tautan formulir berikut:', url);
                                     }
                                 })()
                                 JS);
@@ -170,30 +171,50 @@ class LeadsTable
                         ->schema(fn (Schema $schema): Schema => LeadForm::configure($schema))
                         ->slideOver(),
                     EditAction::make()
-                        ->label('Edit Semua Data')
+                        ->label('Ubah Semua Data')
                         ->schema(fn (Schema $schema): Schema => LeadForm::configure($schema))
                         ->slideOver()
                         ->visible(fn (Lead $record) => $record->status === LeadStatus::DRAFT
                             && (auth()->user()->can('Override:Workflow')
                                 || (auth()->user()->can('Manage:Leads') && $record->marketing_id === auth()->id()))),
                     Action::make('batal')
-                        ->label('Batal')
+                        ->label('Batalkan Calon Klien')
                         ->icon('heroicon-o-x-circle')
                         ->color('danger')
                         ->requiresConfirmation()
+                        ->modalHeading('Batalkan seluruh proses calon klien?')
+                        ->modalDescription('Calon klien serta seluruh Invoice Klien/Mitra yang belum lunas akan dibatalkan. Bukti pembayaran yang masih menunggu akan ditolak dan seluruh riwayat tetap disimpan.')
+                        ->form([
+                            Textarea::make('reason')
+                                ->label('Alasan Pembatalan')
+                                ->required()
+                                ->rows(3),
+                        ])
                         ->visible(fn (Lead $record) => $record->status === LeadStatus::DRAFT
                             && (auth()->user()->can('Override:Workflow')
                                 || (auth()->user()->can('Manage:Leads') && $record->marketing_id === auth()->id())))
-                        ->action(function (Lead $record) {
-                            $record->update(['status' => LeadStatus::CANCELLED->value]);
+                        ->action(function (Lead $record, array $data): void {
+                            try {
+                                app(CancelLeadAction::class)->execute($record, auth()->user(), $data['reason']);
+
+                                Notification::make()
+                                    ->title('Calon klien dan seluruh prosesnya berhasil dibatalkan')
+                                    ->success()
+                                    ->send();
+                            } catch (\Throwable $exception) {
+                                Notification::make()
+                                    ->title('Calon klien belum berhasil dibatalkan')
+                                    ->body($exception->getMessage())
+                                    ->danger()
+                                    ->send();
+                            }
                         }),
-                ])->tooltip('Aksi Lead'),
+                ])->tooltip('Aksi Calon Klien'),
             ])
             ->bulkActions([
                 // Ditiadakan sesuai UI guideline "Bulk Action dinonaktifkan pada halaman operasional."
             ])
-            ->emptyStateHeading('Belum ada Lead.')
-            ->emptyStateDescription('Tambahkan Lead pertama Anda.');
+            ->emptyStateHeading('Belum ada calon klien.')
+            ->emptyStateDescription('Tambahkan calon klien pertama Anda.');
     }
 }
-

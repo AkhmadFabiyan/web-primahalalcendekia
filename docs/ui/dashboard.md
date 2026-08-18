@@ -346,9 +346,16 @@ Jika akun belum terhubung ke Client, tampilkan empty state aman tanpa data. Requ
 
 # Future Enhancement
 
-- real-time refresh
 - saved filter
 - export dashboard sesuai permission
 - SLA trend
 - comparison period
 - dashboard builder setelah struktur utama stabil
+
+## Pembaruan Realtime
+
+- Dashboard mengambil snapshot awal saat halaman dibuka.
+- Perubahan data material setelah commit dikirim melalui satu koneksi Laravel Reverb.
+- Browser melakukan debounce 750 milidetik, mengambil satu snapshot terotorisasi, lalu meminta hanya komponen Livewire aktif yang menampilkan progres untuk merender ulang.
+- Tidak ada reload halaman, polling per widget, atau polling berkala ketika WebSocket sehat.
+- Saat Reverb terputus, fallback dimulai setelah 30 detik dan memakai exponential backoff maksimal lima menit; fallback berhenti ketika tab tidak aktif atau browser offline.

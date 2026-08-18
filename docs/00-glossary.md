@@ -21,6 +21,7 @@ Konvensi bahasa:
 
 - Narasi bisnis dan label UI menggunakan istilah Indonesia: Klien, Pembayaran, Notifikasi, dan Pengguna.
 - Nama entitas kode, tabel, endpoint, serta route menggunakan istilah Inggris: `Client`, `Payment`, `Notification`, `User`, `/clients`, `/payments`, dan `/notifications`.
+- Pada tampilan pengguna, istilah teknis diterjemahkan secara konsisten: `Client` menjadi **Klien**, `Lead` menjadi **Calon Klien**, `Plotting` menjadi **Persiapan Data SIHALAL**, dan `Booking Audit` menjadi **Penjadwalan Audit**. Nama kode, tabel, enum, endpoint, dan route tetap menggunakan istilah aslinya.
 - `Project` dan `Invoice` tetap digunakan pada narasi maupun kode karena merupakan istilah produk yang ditetapkan.
 
 ---

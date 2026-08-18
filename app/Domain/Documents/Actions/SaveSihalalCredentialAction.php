@@ -4,9 +4,12 @@ namespace App\Domain\Documents\Actions;
 
 use App\Domain\Workflow\Actions\HandoverProjectToEntryAction;
 use App\Enums\ProjectStatus;
+use App\Enums\TaskStatus;
+use App\Enums\TaskType;
 use App\Models\Project;
 use App\Models\ProjectAssignment;
 use App\Models\SihalalCredential;
+use App\Models\Task;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
@@ -32,6 +35,16 @@ class SaveSihalalCredentialAction
         }
         if ($project->getDocumentModuleStatus() !== 'COMPLETE') {
             throw new \InvalidArgumentException('Seluruh dokumen wajib harus lengkap sebelum akun SIHALAL disimpan.');
+        }
+
+        $activeDocumentTask = Task::query()
+            ->where('project_id', $project->id)
+            ->where('task_type', TaskType::DOCUMENT_UPLOAD->value)
+            ->where('status', TaskStatus::IN_PROGRESS->value)
+            ->when(! $actor->can('Override:Workflow'), fn ($query) => $query->where('assigned_to', $actor->id))
+            ->exists();
+        if (! $activeDocumentTask) {
+            throw new \InvalidArgumentException('Mulai Proses dokumen terlebih dahulu sebelum menyimpan akun SIHALAL.');
         }
 
         $isAdminPic = ProjectAssignment::query()->where('project_id', $project->id)

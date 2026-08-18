@@ -108,6 +108,8 @@ Notifikasi dibuat berdasarkan Event Sistem.
 
 User tidak dapat membuat notifikasi secara manual.
 
+Perubahan Lead, Client, Invoice, Payment, Project, Assignment, Task, Workflow Step, jadwal audit, temuan audit, Dokumen, dan Sertifikat yang memengaruhi dashboard atau jumlah pekerjaan mengirim event invalidasi setelah commit. Event hanya membawa ID event dan waktu, tanpa data bisnis sensitif. Browser yang sedang aktif mengambil satu snapshot terotorisasi setelah debounce 750 milidetik, memperbarui badge, lalu meminta komponen Livewire yang sedang terlihat untuk merender data terbaru. Tidak ada polling ketika koneksi WebSocket sehat dan data tidak berubah.
+
 ---
 
 # Daftar Event

@@ -26,7 +26,7 @@ Variables:
     @endif
 
     <p class="text-lg font-medium text-gray-700 dark:text-gray-300">
-        Preview not available
+        Pratinjau tidak tersedia
     </p>
     <p class="text-sm mt-1 text-center max-w-md text-gray-600 dark:text-gray-400">
         This file type cannot be previewed in the browser.
@@ -42,7 +42,7 @@ Variables:
             class="mt-6 inline-flex items-center gap-2 px-4 py-2 bg-primary-600 hover:bg-primary-500 text-white rounded-lg transition-colors"
         >
             {!! FileManagerIcon::ArrowDownTray->render('w-5 h-5') !!}
-            Download file
+            Unduh file
         </a>
     @endif
 

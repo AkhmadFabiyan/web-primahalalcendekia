@@ -5,6 +5,7 @@ namespace App\Support;
 use App\Models\Certificate;
 use App\Models\Document;
 use App\Models\Invoice;
+use App\Models\LandingPage;
 use App\Models\Lead;
 use App\Models\Payment;
 use App\Models\Project;
@@ -67,6 +68,7 @@ class ClientMediaPathGenerator implements PathGenerator
             $model instanceof Lead => $this->leadPath($model, $media->collection_name),
             $model instanceof Payment => $this->paymentPath($model),
             $model instanceof Invoice => $this->invoicePath($model),
+            $model instanceof LandingPage => 'landing/'.$this->segment($media->collection_name),
             $model instanceof Certificate => $this->projectPath($model->project).'/certificates/'.$this->segment($model->certificate_number ?: $model->id),
             $model instanceof Project => $this->projectMediaPath($model, $media->collection_name),
             default => 'media/'.$this->segment($media->model_type).'/'.$this->segment($media->model_id),

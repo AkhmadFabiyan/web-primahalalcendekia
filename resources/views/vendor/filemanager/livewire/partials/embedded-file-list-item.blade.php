@@ -100,20 +100,20 @@
                             icon="heroicon-o-arrow-right-circle"
                             x-on:click.stop="close(); $wire.openMoveDialog({{ json_encode($itemId) }})"
                         >
-                            Move
+                            Pindahkan
                         </x-filament::dropdown.list.item>
                         <x-filament::dropdown.list.item
                             icon="heroicon-o-pencil"
                             x-on:click.stop="close(); $wire.openRenameDialog({{ json_encode($itemId) }})"
                         >
-                            Rename
+                            Ubah Nama
                         </x-filament::dropdown.list.item>
                         <x-filament::dropdown.list.item
                             icon="heroicon-o-trash"
                             color="danger"
-                            x-on:click.stop="close(); if(confirm('Are you sure you want to delete this item?')) $wire.deleteItem({{ json_encode($itemId) }})"
+                            x-on:click.stop="close(); if(confirm('Yakin ingin menghapus item ini?')) $wire.deleteItem({{ json_encode($itemId) }})"
                         >
-                            Delete
+                            Hapus
                         </x-filament::dropdown.list.item>
                     </x-filament::dropdown.list>
                 </x-filament::dropdown>

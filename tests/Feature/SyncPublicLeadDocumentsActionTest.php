@@ -11,10 +11,13 @@ use App\Enums\PackageType;
 use App\Enums\PaymentScheme;
 use App\Enums\ProjectStatus;
 use App\Enums\ServiceType;
+use App\Enums\TaskStatus;
+use App\Enums\TaskType;
 use App\Models\DocumentType;
 use App\Models\Lead;
 use App\Models\Project;
 use App\Models\ProjectAssignment;
+use App\Models\Task;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -88,6 +91,14 @@ class SyncPublicLeadDocumentsActionTest extends TestCase
             'assigned_at' => now(),
         ]);
         $actor->givePermissionTo('Manage:ProjectDocuments');
+        Task::factory()->create([
+            'project_id' => $project->id,
+            'task_type' => TaskType::DOCUMENT_UPLOAD,
+            'responsible_role' => 'Admin Perusahaan',
+            'status' => TaskStatus::IN_PROGRESS,
+            'assigned_to' => $actor->id,
+            'started_at' => now(),
+        ]);
 
         $revision = app(UploadDocumentAction::class)->execute(
             $project,

@@ -86,7 +86,7 @@ class CreateActivationInvoicePaymentSchemeTest extends TestCase
         ]);
 
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Nominal Mitra tidak boleh melebihi Nominal Client.');
+        $this->expectExceptionMessage('Nominal Mitra tidak boleh melebihi Nominal Klien.');
 
         app(CreateActivationInvoiceService::class)->execute($lead);
     }

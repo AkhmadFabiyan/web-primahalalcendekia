@@ -390,6 +390,7 @@ Permission khusus berikut membedakan workspace yang sama-sama menggunakan model 
 | `Manage:GovernmentInvoice` | Upload Invoice LPH/Negara |
 | `Manage:Certificates` | Upload Sertifikat |
 | `Create:ClientAccount` | Membuat akun login Klien |
+| `Manage:SystemPreference` | Mengelola preferensi aplikasi dan media landing page |
 
 Permission resource standar seperti `ViewAny:Task`, `View:Client`, `Create:Lead`, dan `Update:Payment` tetap dihasilkan Filament Shield. Permission bisnis melengkapi permission resource untuk action workflow yang lebih granular.
 

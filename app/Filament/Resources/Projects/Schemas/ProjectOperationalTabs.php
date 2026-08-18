@@ -148,7 +148,7 @@ class ProjectOperationalTabs
         return Tab::make('Tim Project')->icon('heroicon-o-user-group')->schema([
             RepeatableEntry::make('assignments')->label('Penanggung Jawab per Bagian')->schema([
                 TextEntry::make('assignment_role')->label('Bagian')->badge(),
-                TextEntry::make('user.name')->label('PIC'),
+                TextEntry::make('user.name')->label('Penanggung Jawab'),
                 TextEntry::make('assigned_at')->label('Mulai')->dateTime(),
                 TextEntry::make('ended_at')->label('Berakhir')->dateTime()->placeholder('Aktif'),
             ])->columns(4)->placeholder('Belum ada penanggung jawab yang ditugaskan.'),

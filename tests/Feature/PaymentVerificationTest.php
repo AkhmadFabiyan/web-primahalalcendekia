@@ -159,7 +159,7 @@ class PaymentVerificationTest extends TestCase
         ]);
 
         $this->expectException(\Exception::class);
-        $this->expectExceptionMessage('Payment is already REJECTED and cannot be verified.');
+        $this->expectExceptionMessage('Pembayaran ini sudah diproses dan tidak dapat diverifikasi kembali.');
 
         app(VerifyPaymentService::class)->execute($payment, $user->id);
     }
@@ -179,7 +179,7 @@ class PaymentVerificationTest extends TestCase
         ]);
 
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Invoice Draft harus diterbitkan sebelum pembayaran diverifikasi.');
+        $this->expectExceptionMessage('Invoice masih berupa draf. Terbitkan Invoice sebelum memverifikasi pembayaran.');
 
         app(VerifyPaymentService::class)->execute($payment, $user->id);
     }

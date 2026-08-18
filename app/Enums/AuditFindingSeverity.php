@@ -10,8 +10,8 @@ enum AuditFindingSeverity: string
     public function label(): string
     {
         return match ($this) {
-            self::MINOR => 'Minor',
-            self::MAJOR => 'Major',
+            self::MINOR => 'Ringan',
+            self::MAJOR => 'Berat',
         };
     }
 }

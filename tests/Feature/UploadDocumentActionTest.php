@@ -4,10 +4,13 @@ namespace Tests\Feature;
 
 use App\Domain\Documents\Actions\UploadDocumentAction;
 use App\Enums\DocumentStatus;
+use App\Enums\TaskStatus;
+use App\Enums\TaskType;
 use App\Models\Client;
 use App\Models\DocumentType;
 use App\Models\Project;
 use App\Models\ProjectAssignment;
+use App\Models\Task;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -173,6 +176,37 @@ class UploadDocumentActionTest extends TestCase
         );
     }
 
+    public function test_document_cannot_be_uploaded_before_process_is_started(): void
+    {
+        $project = Project::factory()->create(['status' => 'ACTIVE']);
+        $documentType = DocumentType::create([
+            'code' => 'NIB',
+            'name' => 'Nomor Induk Berusaha',
+            'category' => 'CLIENT_REQUIREMENT',
+            'is_required' => true,
+        ]);
+        $uploader = User::factory()->create();
+        $this->assignAdmin($project, $uploader);
+        Task::query()
+            ->where('project_id', $project->id)
+            ->where('task_type', TaskType::DOCUMENT_UPLOAD->value)
+            ->update([
+                'status' => TaskStatus::TODO->value,
+                'assigned_to' => null,
+                'started_at' => null,
+            ]);
+
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Mulai Proses dokumen terlebih dahulu');
+
+        app(UploadDocumentAction::class)->execute(
+            $project,
+            $documentType,
+            $uploader,
+            UploadedFile::fake()->create('nib.pdf', 100, 'application/pdf'),
+        );
+    }
+
     private function assignAdmin(Project $project, User $user): void
     {
         $user->givePermissionTo('Manage:ProjectDocuments');
@@ -181,6 +215,15 @@ class UploadDocumentActionTest extends TestCase
             'project_id' => $project->id, 'user_id' => $user->id,
             'assignment_role' => 'Admin Perusahaan', 'assigned_by' => $user->id,
             'assigned_at' => now(),
+        ]);
+
+        Task::factory()->create([
+            'project_id' => $project->id,
+            'task_type' => TaskType::DOCUMENT_UPLOAD,
+            'responsible_role' => 'Admin Perusahaan',
+            'status' => TaskStatus::IN_PROGRESS,
+            'assigned_to' => $user->id,
+            'started_at' => now(),
         ]);
     }
 }

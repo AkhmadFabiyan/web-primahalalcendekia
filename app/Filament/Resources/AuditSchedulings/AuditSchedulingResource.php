@@ -29,7 +29,7 @@ class AuditSchedulingResource extends OperationalTaskResource
 
     protected static string|\UnitEnum|null $navigationGroup = 'Operasional';
 
-    protected static ?string $navigationLabel = 'Booking Jadwal Audit';
+    protected static ?string $navigationLabel = 'Penjadwalan Audit';
 
     protected static ?string $slug = 'audit-scheduling';
 
@@ -71,7 +71,7 @@ class AuditSchedulingResource extends OperationalTaskResource
                     }
                 }),
             Action::make('schedule')
-                ->label('Booking Jadwal Audit')
+                ->label('Atur Jadwal Audit')
                 ->icon('heroicon-o-calendar-days')
                 ->visible(fn (Task $record): bool => static::canActOn($record)
                     && in_array(static::companionStatus($record), [
@@ -152,9 +152,9 @@ class AuditSchedulingResource extends OperationalTaskResource
                 ->action(function (Task $record): void {
                     try {
                         app(CompleteAuditSchedulingAction::class)->execute($record->project, auth()->user());
-                        Notification::make()->title('Booking selesai dan masuk ke Temuan Audit')->success()->send();
+                        Notification::make()->title('Penjadwalan selesai dan proses berlanjut ke Temuan Audit')->success()->send();
                     } catch (\Throwable $exception) {
-                        Notification::make()->title('Booking gagal diselesaikan')->body($exception->getMessage())->danger()->send();
+                        Notification::make()->title('Penjadwalan belum berhasil diselesaikan')->body($exception->getMessage())->danger()->send();
                     }
                 }),
             ...AuditFindingActions::assistance(fn (Task $task): bool => static::canActOn($task)),
@@ -197,20 +197,6 @@ class AuditSchedulingResource extends OperationalTaskResource
 
     private static function canManageCompletedSchedule(Task $task): bool
     {
-        $user = auth()->user();
-
-        if (! $user) {
-            return false;
-        }
-
-        if ($user->can('Override:Workflow')) {
-            return true;
-        }
-
-        return $task->project->assignments()
-            ->where('assignment_role', 'Pendamping Auditor')
-            ->where('user_id', $user->id)
-            ->whereNull('ended_at')
-            ->exists();
+        return static::canActOn($task);
     }
 }

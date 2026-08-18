@@ -58,6 +58,19 @@ Menu dirender berdasarkan permission role dengan urutan proses:
 
 Pelunasan, jadwal termin, bukti bayar, dan verifikasi tetap berada pada **Penagihan & Pembayaran**. Tidak dibuat menu Pelunasan atau Verifikasi Pembayaran terpisah.
 
+## Urutan sidebar global
+
+Menu tanpa grup berada paling atas dengan urutan **Dasbor**, **Client**, dan **Project**. Setelah itu navigation group dirender dengan urutan:
+
+1. **Operasional** — Leads, Penagihan & Pembayaran, Dokumen & Sertifikasi, Plotting, Booking Jadwal Audit, Temuan Audit;
+2. **Monitoring** — Laporan, Bug Reports;
+3. **Pengguna & Hak Akses** — Pengguna, Peran;
+4. **File Management** — File Manager, File System;
+5. **Manajemen Sistem** — Riwayat Aktivitas, Backup;
+6. **Pengaturan** — Pengaturan Notifikasi, System Preference, Settings.
+
+Susunan tersebut hanya menentukan presentasi. Visibility setiap item tetap mengikuti Role, Permission Shield, dan scope data pengguna.
+
 ## Menu Admin Perusahaan
 
 ### Beranda

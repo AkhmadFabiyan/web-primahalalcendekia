@@ -106,7 +106,7 @@ class LeadActivationInvoicePresentationTest extends TestCase
             ->assertOk()
             ->assertSee('Nominal Klien')
             ->assertSee('Lihat Semua Data')
-            ->assertSee('Edit Semua Data')
+            ->assertSee('Ubah Semua Data')
             ->assertSee('navigator.clipboard.writeText', false);
         Livewire::actingAs($marketing)
             ->test(ListLeads::class)
@@ -116,7 +116,7 @@ class LeadActivationInvoicePresentationTest extends TestCase
             ->assertMountedActionModalSee([
                 'Informasi Perusahaan',
                 'Alamat',
-                'Kontak PIC',
+                'Kontak Penanggung Jawab',
                 'Informasi Mitra',
                 'Informasi Marketing',
                 'Komersial',
@@ -127,7 +127,7 @@ class LeadActivationInvoicePresentationTest extends TestCase
             ->assertMountedActionModalSee([
                 'Informasi Perusahaan',
                 'Alamat',
-                'Kontak PIC',
+                'Kontak Penanggung Jawab',
                 'Informasi Mitra',
                 'Informasi Marketing',
                 'Komersial',

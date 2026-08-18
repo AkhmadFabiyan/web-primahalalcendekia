@@ -25,7 +25,7 @@
       
       <!-- Brand -->
       <a href="/#beranda" class="flex items-center gap-2 group z-50">
-        <img src="{{ asset('landing/logo.png') }}" alt="Prima Halal Cendekia Logo" class="w-8 h-8 md:w-10 md:h-10 lg:w-8 lg:h-8 xl:w-10 xl:h-10 object-contain" />
+        <img src="{{ $landingContent['application_logo_url'] ?? asset('landing/logo.png') }}" alt="Prima Halal Cendekia Logo" class="w-8 h-8 md:w-10 md:h-10 lg:w-8 lg:h-8 xl:w-10 xl:h-10 object-contain" />
         <span class="text-lg md:text-xl lg:text-lg xl:text-base 2xl:text-base font-extrabold text-foreground tracking-tight">
           Prima Halal Cendekia<span class="text-primary">.</span>
         </span>

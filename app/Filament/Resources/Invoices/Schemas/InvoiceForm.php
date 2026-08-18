@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Invoices\Schemas;
 use App\Enums\InvoiceAudience;
 use App\Enums\InvoiceStatus;
 use App\Enums\InvoiceType;
+use App\Filament\Forms\Components\RupiahInput;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
@@ -39,14 +40,14 @@ class InvoiceForm
                 TextInput::make('sequence')
                     ->required()
                     ->numeric(),
-                TextInput::make('subtotal')
+                RupiahInput::make('subtotal')
                     ->required()
-                    ->numeric(),
-                TextInput::make('discount_total')
+                    ->minValue(0),
+                RupiahInput::make('discount_total')
                     ->required()
-                    ->numeric(),
-                TextInput::make('total')
-                    ->numeric()
+                    ->minValue(0),
+                RupiahInput::make('total')
+                    ->minValue(0)
                     ->default(null),
                 Select::make('status')
                     ->options(InvoiceStatus::class)

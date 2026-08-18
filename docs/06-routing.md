@@ -8,6 +8,8 @@ Dokumen ini hanya menjelaskan struktur navigasi aplikasi.
 
 Dokumen ini tidak menjelaskan business logic maupun workflow.
 
+Endpoint internal `GET /dashboard/navigation-badges` mengembalikan satu snapshot badge navigasi sesuai Permission dan scope User terautentikasi. Endpoint dipanggil setelah event invalidasi Reverb, bukan melalui polling berkala, dan tidak menjadi menu atau route bisnis yang dapat dioperasikan pengguna.
+
 ---
 
 # Referensi
@@ -190,6 +192,8 @@ Route yang tidak membutuhkan Login.
 
 | Route | Keterangan |
 |--------|------------|
+| / | Landing page publik baru berbasis Tailwind CSS, daisyUI, dan Alpine.js |
+| /klien | Daftar klien tersertifikasi |
 | /login | Login |
 | /forgot-password | Lupa Password |
 
@@ -613,16 +617,16 @@ Super Admin
 Route
 
 ```
-/settings
+/dashboard/system-preference
 ```
 
 Deskripsi
 
-Pengaturan Sistem.
+Pengaturan sistem dan media landing page.
 
 Hak Akses
 
-Super Admin
+User dengan Permission Shield `Manage:SystemPreference` atau `Override:Workflow`.
 
 ---
 

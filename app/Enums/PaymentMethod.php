@@ -16,10 +16,10 @@ enum PaymentMethod: string implements HasLabel
     {
         return match ($this) {
             self::BANK_TRANSFER => 'Transfer Bank',
-            self::VIRTUAL_ACCOUNT => 'Virtual Account',
+            self::VIRTUAL_ACCOUNT => 'Rekening Virtual',
             self::QRIS => 'QRIS',
             self::CASH => 'Tunai',
-            self::PAYMENT_GATEWAY => 'Payment Gateway',
+            self::PAYMENT_GATEWAY => 'Gerbang Pembayaran',
         };
     }
 }

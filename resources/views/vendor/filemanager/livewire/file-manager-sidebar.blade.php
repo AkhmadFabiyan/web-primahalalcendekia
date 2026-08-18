@@ -49,7 +49,7 @@
                             <button type="button"
                                 wire:click.stop="openCreateSubfolderDialog(null)"
                                 class="p-0.5 rounded hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
-                                title="Add folder"
+                                title="Tambah folder"
                             >
                                 {!! FileManagerIcon::FolderPlus->render('w-3 h-3') !!}
                             </button>
@@ -70,17 +70,17 @@
 
     {{-- Modals --}}
     @if(!$isReadOnly)
-        {{-- Create Subfolder Modal --}}
+        {{-- Buat Subfolder Modal --}}
         <x-filament::modal id="sidebar-create-subfolder-modal" width="md">
             <x-slot name="heading">
-                Create New Folder
+                Buat Folder Baru
             </x-slot>
 
             <x-slot name="description">
                 @if($this->subfolderParent)
-                    Create a new folder inside "{{ $this->subfolderParent->getName() }}"
+                    Buat folder baru di dalam "{{ $this->subfolderParent->getName() }}"
                 @else
-                    Create a new folder in root
+                    Buat folder baru di lokasi utama
                 @endif
             </x-slot>
 
@@ -89,7 +89,7 @@
                     <x-filament::input
                         type="text"
                         wire:model="subfolderName"
-                        placeholder="Folder name"
+                        placeholder="Nama folder"
                         autofocus
                     />
                 </x-filament::input.wrapper>
@@ -100,7 +100,7 @@
                         color="gray"
                         x-on:click="$dispatch('close-modal', { id: 'sidebar-create-subfolder-modal' })"
                     >
-                        Cancel
+                        Batal
                     </x-filament::button>
 
                     <x-filament::button type="submit">
@@ -110,15 +110,15 @@
             </form>
         </x-filament::modal>
 
-        {{-- Rename Modal --}}
+        {{-- Ubah nama Modal --}}
         <x-filament::modal id="sidebar-rename-modal" width="md">
             <x-slot name="heading">
-                Rename Folder
+                Ubah Nama Folder
             </x-slot>
 
             <x-slot name="description">
                 @if($this->itemToRename)
-                    Rename "{{ $this->itemToRename->getName() }}"
+                    Ubah nama "{{ $this->itemToRename->getName() }}"
                 @endif
             </x-slot>
 
@@ -127,7 +127,7 @@
                     <x-filament::input
                         type="text"
                         wire:model="renameItemName"
-                        placeholder="New name"
+                        placeholder="Nama baru"
                         autofocus
                     />
                 </x-filament::input.wrapper>
@@ -138,11 +138,11 @@
                         color="gray"
                         x-on:click="$dispatch('close-modal', { id: 'sidebar-rename-modal' })"
                     >
-                        Cancel
+                        Batal
                     </x-filament::button>
 
                     <x-filament::button type="submit">
-                        Rename
+                        Ubah Nama
                     </x-filament::button>
                 </div>
             </form>
@@ -151,12 +151,12 @@
         {{-- Move Modal --}}
         <x-filament::modal id="sidebar-move-modal" width="md">
             <x-slot name="heading">
-                Move Folder
+                Pindahkan Folder
             </x-slot>
 
             <x-slot name="description">
                 @if($this->itemToMove)
-                    Select destination for "{{ $this->itemToMove->getName() }}"
+                    Pilih lokasi tujuan untuk "{{ $this->itemToMove->getName() }}"
                 @endif
             </x-slot>
 
@@ -192,14 +192,14 @@
                     color="gray"
                     x-on:click="$dispatch('close-modal', { id: 'sidebar-move-modal' })"
                 >
-                    Cancel
+                    Batal
                 </x-filament::button>
 
                 <x-filament::button
                     type="button"
                     wire:click="moveItem"
                 >
-                    Move
+                    Pindahkan
                 </x-filament::button>
             </div>
         </x-filament::modal>

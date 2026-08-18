@@ -47,9 +47,9 @@ class ProjectOverviewTabs
                 ->schema([
                     TextEntry::make('client.business_id')->label('ID Klien')->weight(FontWeight::Bold),
                     TextEntry::make('client.company_name')->label('Nama Perusahaan'),
-                    TextEntry::make('client.pic_name')->label('PIC Klien'),
-                    TextEntry::make('client.pic_phone')->label('Nomor HP PIC')->placeholder('—'),
-                    TextEntry::make('client.pic_email')->label('Email PIC')->placeholder('—'),
+                    TextEntry::make('client.pic_name')->label('Penanggung Jawab Klien'),
+                    TextEntry::make('client.pic_phone')->label('Nomor HP Penanggung Jawab')->placeholder('—'),
+                    TextEntry::make('client.pic_email')->label('Email Penanggung Jawab')->placeholder('—'),
                     TextEntry::make('client.address')->label('Alamat')->placeholder('—')->columnSpanFull(),
                 ])->columns(3)->collapsible(),
             Section::make('Kemajuan Saat Ini')
@@ -183,7 +183,7 @@ class ProjectOverviewTabs
 
     public static function plotting(): Tab
     {
-        return Tab::make('Plotting')->icon('heroicon-o-table-cells')->schema([
+        return Tab::make('Persiapan Data SIHALAL')->icon('heroicon-o-table-cells')->schema([
             Section::make('Dokumen Menu & Bahan')
                 ->description('Dokumen berasal dari unggahan Project dan dapat dibuka langsung dari sini.')
                 ->icon('heroicon-o-table-cells')

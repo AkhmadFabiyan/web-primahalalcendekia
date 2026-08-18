@@ -50,6 +50,16 @@ class UploadDocumentAction
         }
 
         if (! $auditFindingId) {
+            $activeDocumentTask = Task::query()
+                ->where('project_id', $project->id)
+                ->where('task_type', TaskType::DOCUMENT_UPLOAD->value)
+                ->where('status', TaskStatus::IN_PROGRESS->value)
+                ->when(! $uploader->can('Override:Workflow'), fn ($query) => $query->where('assigned_to', $uploader->id))
+                ->exists();
+            if (! $activeDocumentTask) {
+                throw new \InvalidArgumentException('Mulai Proses dokumen terlebih dahulu sebelum mengunggah atau merevisi dokumen.');
+            }
+
             $isAdminPic = ProjectAssignment::query()->where('project_id', $project->id)
                 ->where('assignment_role', 'Admin Perusahaan')->where('user_id', $uploader->id)
                 ->whereNull('ended_at')->exists();

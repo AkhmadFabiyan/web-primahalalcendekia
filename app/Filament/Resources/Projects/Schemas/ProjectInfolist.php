@@ -64,7 +64,7 @@ class ProjectInfolist
                     ->state(fn (Project $record): string => UiText::label($record->package_type))
                     ->badge(),
                 TextEntry::make('workspace_pic')
-                    ->label('PIC Aktif')
+                    ->label('Penanggung Jawab Aktif')
                     ->state(fn (Project $record): string => self::activePicSummary($record))
                     ->icon('heroicon-o-user-group')
                     ->placeholder('Belum ditugaskan'),

@@ -449,6 +449,14 @@ Sistem tidak menghasilkan Invoice baru.
 
 ---
 
+Lead Draft dibatalkan.
+
+↓
+
+Seluruh Invoice Klien dan Invoice Mitra yang belum lunas dibatalkan dalam transaksi yang sama. Payment yang masih Menunggu Verifikasi menjadi Ditolak dengan alasan pembatalan, sedangkan histori Payment yang sudah diproses tetap dipertahankan.
+
+---
+
 # Activity Log
 
 Catat aktivitas berikut.

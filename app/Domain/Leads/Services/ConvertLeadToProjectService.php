@@ -27,7 +27,7 @@ class ConvertLeadToProjectService
             $lead = Lead::query()->lockForUpdate()->findOrFail($lead->id);
 
             if ($lead->status !== LeadStatus::DRAFT) {
-                throw new \Exception('Lead must be in DRAFT status to be converted.');
+                throw new \Exception('Calon klien hanya dapat diproses menjadi Project saat masih berstatus Draf.');
             }
 
             if ($lead->payment_scheme === 'INSTALLMENT' && (int) $lead->installment_count < 2) {
@@ -43,12 +43,12 @@ class ConvertLeadToProjectService
                 'province', 'postal_code', 'pic_name', 'pic_phone',
             ] as $requiredField) {
                 if (blank($lead->{$requiredField})) {
-                    throw new \InvalidArgumentException("Data Lead {$requiredField} wajib diisi sebelum Deal.");
+                    throw new \InvalidArgumentException('Data calon klien belum lengkap. Lengkapi data wajib sebelum menjadikannya Klien.');
                 }
             }
 
             if ((float) $lead->client_nominal <= 0) {
-                throw new \InvalidArgumentException('Nominal Client wajib lebih dari nol.');
+                throw new \InvalidArgumentException('Nominal Klien wajib lebih dari nol.');
             }
 
             if ($lead->client_type === ClientType::PARTNER) {

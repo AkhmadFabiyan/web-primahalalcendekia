@@ -42,15 +42,15 @@ Variables:
     {{-- Loading State --}}
     <div x-show="loading && !error" class="flex flex-col items-center justify-center text-white">
         <div class="w-8 h-8 border-4 border-white border-t-transparent rounded-full animate-spin mb-2"></div>
-        <span class="text-sm text-gray-300">Loading video...</span>
+        <span class="text-sm text-gray-300">Memuat video...</span>
     </div>
 
     {{-- Error State --}}
     <div x-show="error" x-cloak class="flex flex-col items-center justify-center text-center p-6 text-white">
         {!! FileManagerIcon::VideoCameraSlash->render('w-12 h-12 text-amber-500 mb-3') !!}
-        <p class="font-medium">Video unavailable</p>
+        <p class="font-medium">Video tidak tersedia</p>
         <p class="text-sm text-gray-400 mt-1">
-            This video could not be loaded. It may be inaccessible or the URL has expired.
+            Video tidak dapat dimuat. File mungkin tidak dapat diakses atau tautannya sudah kedaluwarsa.
         </p>
         @if($url)
             <a
@@ -59,7 +59,7 @@ Variables:
                 class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-primary-600 hover:bg-primary-500 text-white rounded-lg transition-colors text-sm"
             >
                 {!! FileManagerIcon::ArrowDownTray->render('w-4 h-4') !!}
-                Download Video
+                Unduh Video
             </a>
         @endif
     </div>
@@ -81,6 +81,6 @@ Variables:
         <source src="{{ $url }}" type="video/mp4">
         <source src="{{ $url }}" type="video/webm">
         <source src="{{ $url }}" type="video/ogg">
-        Your browser does not support the video tag.
+        Browser Anda tidak mendukung pemutaran video.
     </video>
 </div>

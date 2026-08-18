@@ -42,15 +42,15 @@ Variables:
     {{-- Loading State --}}
     <div x-show="loading && !error" class="flex flex-col items-center justify-center">
         <div class="w-8 h-8 border-4 border-purple-500 border-t-transparent rounded-full animate-spin mb-2"></div>
-        <span class="text-sm text-gray-500 dark:text-gray-400">Loading audio...</span>
+        <span class="text-sm text-gray-500 dark:text-gray-400">Memuat audio...</span>
     </div>
 
     {{-- Error State --}}
     <div x-show="error" x-cloak class="flex flex-col items-center justify-center text-center p-6">
         {!! FileManagerIcon::SpeakerXMark->render('w-12 h-12 text-amber-500 mb-3') !!}
-        <p class="text-gray-700 dark:text-gray-300 font-medium">Audio unavailable</p>
+        <p class="text-gray-700 dark:text-gray-300 font-medium">Audio tidak tersedia</p>
         <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
-            This audio file could not be loaded. It may be inaccessible or the URL has expired.
+            Audio tidak dapat dimuat. File mungkin tidak dapat diakses atau tautannya sudah kedaluwarsa.
         </p>
         @if($url)
             <a
@@ -59,7 +59,7 @@ Variables:
                 class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-primary-600 hover:bg-primary-500 text-white rounded-lg transition-colors text-sm"
             >
                 {!! FileManagerIcon::ArrowDownTray->render('w-4 h-4') !!}
-                Download Audio
+                Unduh Audio
             </a>
         @endif
     </div>
@@ -85,7 +85,7 @@ Variables:
             <source src="{{ $url }}" type="audio/mpeg">
             <source src="{{ $url }}" type="audio/wav">
             <source src="{{ $url }}" type="audio/ogg">
-            Your browser does not support the audio element.
+            Browser Anda tidak mendukung pemutaran audio.
         </audio>
     </div>
 </div>

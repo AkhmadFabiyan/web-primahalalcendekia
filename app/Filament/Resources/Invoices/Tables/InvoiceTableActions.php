@@ -13,6 +13,7 @@ use App\Enums\ClientType;
 use App\Enums\InvoiceAudience;
 use App\Enums\PaymentMethod;
 use App\Enums\PaymentScheme;
+use App\Filament\Forms\Components\RupiahInput;
 use App\Models\Invoice;
 use App\Models\Lead;
 use App\Models\Payment;
@@ -51,14 +52,14 @@ class InvoiceTableActions
                 Section::make('Ringkasan Penagihan')
                     ->columns(3)
                     ->schema([
-                        TextEntry::make('lead_number')->label('ID Lead'),
+                        TextEntry::make('lead_number')->label('ID Calon Klien'),
                         TextEntry::make('client_id_display')->label('ID Klien')
                             ->state(fn (Lead $record): string => $record->display_client_id ?? 'Belum menjadi Klien'),
                         TextEntry::make('project_display')->label('Project')
                             ->state(fn (Lead $record): string => $record->project?->project_number ?? 'Belum Terbentuk'),
                         TextEntry::make('company_name')->label('Nama'),
                         TextEntry::make('client_type')->label('Jenis Klien')->badge(),
-                        TextEntry::make('finance_pic_display')->label('PIC Finance/Accounting')
+                        TextEntry::make('finance_pic_display')->label('Penanggung Jawab Keuangan')
                             ->state(fn (Lead $record): string => InvoiceTableState::financePicName($record) ?? 'Belum ditetapkan'),
                         TextEntry::make('payment_scheme_display')->label('Skema Pembayaran')
                             ->state(fn (Lead $record): string => InvoiceTableState::paymentSchemeLabel($record)),
@@ -84,7 +85,7 @@ class InvoiceTableActions
     {
         return [
             Section::make('Penerbitan & Pengaturan Invoice')
-                ->description('Atur nominal dan skema, perbarui Draft, lalu terbitkan pasangan Invoice Klien dan Invoice Mitra.')
+                ->description('Atur nominal dan skema pembayaran, perbarui draf, lalu terbitkan pasangan Invoice Klien dan Invoice Mitra.')
                 ->schema([
                     SchemaActions::make([
                         self::configureBilling(),
@@ -110,12 +111,12 @@ class InvoiceTableActions
     private static function configureBilling(): Action
     {
         return Action::make('configure_billing')
-            ->label('Siapkan / Atur Invoice Draft')
+            ->label('Siapkan / Atur Draf Invoice')
             ->icon('heroicon-o-calculator')
             ->color('primary')
             ->slideOver()
             ->modalHeading('Atur Nominal & Skema Pembayaran')
-            ->modalDescription('Perubahan hanya diperbolehkan sebelum Invoice diterbitkan. Draft Invoice akan diselaraskan otomatis.')
+            ->modalDescription('Perubahan hanya diperbolehkan sebelum Invoice diterbitkan. Draf Invoice akan diselaraskan otomatis.')
             ->modalSubmitActionLabel('Simpan Pengaturan')
             ->visible(fn (Lead $record): bool => InvoiceTableState::canConfigureBilling($record))
             ->fillForm(fn (Lead $record): array => [
@@ -126,8 +127,8 @@ class InvoiceTableActions
             ])
             ->schema([
                 Section::make('Nilai Komersial')->columns(2)->schema([
-                    TextInput::make('client_nominal')->label('Nominal Klien')->numeric()->prefix('Rp')->minValue(1)->required(),
-                    TextInput::make('partner_nominal')->label('Nominal Mitra')->numeric()->prefix('Rp')->minValue(1)
+                    RupiahInput::make('client_nominal')->label('Nominal Klien')->minValue(1)->required(),
+                    RupiahInput::make('partner_nominal')->label('Nominal Mitra')->minValue(1)
                         ->visible(fn (Lead $record): bool => $record->client_type === ClientType::PARTNER)
                         ->required(fn (Lead $record): bool => $record->client_type === ClientType::PARTNER),
                 ]),
@@ -139,7 +140,7 @@ class InvoiceTableActions
                 ]),
             ])
             ->action(fn (Lead $record, array $data) => self::run(
-                'Nominal dan skema tersimpan; Invoice Draft disiapkan otomatis',
+                'Nominal dan skema tersimpan; draf Invoice disiapkan otomatis',
                 'Pengaturan penagihan gagal',
                 fn () => app(ConfigureLeadBillingService::class)->execute(
                     $record,
@@ -180,18 +181,18 @@ class InvoiceTableActions
     private static function editDraftInvoice(): Action
     {
         return Action::make('edit_draft_invoice')
-            ->label('Atur Tenggat & Ubah Draft')
+            ->label('Atur Tenggat & Ubah Draf')
             ->icon('heroicon-o-pencil-square')
             ->slideOver()
-            ->modalHeading('Atur Tenggat & Ubah Draft Invoice')
+            ->modalHeading('Atur Tenggat & Ubah Draf Invoice')
             ->modalDescription('Pilih termin lalu tentukan tenggat secara manual. Nominal tetap berasal dari konfigurasi komersial.')
-            ->modalSubmitActionLabel('Simpan Draft')
+            ->modalSubmitActionLabel('Simpan Draf')
             ->visible(fn (Lead $record): bool => InvoiceTableState::canManageFinance($record) && InvoiceTableState::draftTerms($record) !== [])
             ->fillForm(fn (Lead $record): array => self::draftInvoiceData($record))
             ->schema(fn (Lead $record): array => self::draftInvoiceSchema($record))
             ->action(fn (Lead $record, array $data) => self::run(
-                'Invoice Draft berhasil diperbarui',
-                'Invoice Draft gagal diperbarui',
+                'Draf Invoice berhasil diperbarui',
+                'Draf Invoice belum berhasil diperbarui',
                 fn () => app(UpdateDraftBillingGroupService::class)->execute(
                     InvoiceTableState::clientInvoice($record, (int) $data['sequence']),
                     auth()->user(),
@@ -243,9 +244,9 @@ class InvoiceTableActions
                     TextInput::make('invoice_number')->label('Nomor Invoice')->disabled()->dehydrated(false),
                     TextInput::make('invoice_audience')->label('Jenis Invoice')->disabled()->dehydrated(false),
                     TextInput::make('invoice_sequence')->label('Termin')->disabled()->dehydrated(false),
-                    TextInput::make('invoice_total')->label('Total Invoice')->prefix('Rp')->disabled()->dehydrated(false),
-                    TextInput::make('verified_total')->label('Terverifikasi')->prefix('Rp')->disabled()->dehydrated(false),
-                    TextInput::make('remaining_amount')->label('Sisa / Nominal Pembayaran')->prefix('Rp')->disabled()->dehydrated(false),
+                    RupiahInput::make('invoice_total')->label('Total Invoice')->disabled()->dehydrated(false),
+                    RupiahInput::make('verified_total')->label('Terverifikasi')->disabled()->dehydrated(false),
+                    RupiahInput::make('remaining_amount')->label('Sisa / Nominal Pembayaran')->disabled()->dehydrated(false),
                 ]),
                 ...self::paymentFields('Bukti Pembayaran', true),
             ])
@@ -372,7 +373,7 @@ class InvoiceTableActions
             Section::make('Ringkasan Pembayaran')->columns(3)->schema([
                 TextInput::make('payment_number')->label('Nomor Pembayaran')->disabled()->dehydrated(false),
                 TextInput::make('invoice_number')->label('Nomor Invoice')->disabled()->dehydrated(false),
-                TextInput::make('amount')->label('Nominal')->prefix('Rp')->disabled()->dehydrated(false),
+                RupiahInput::make('amount')->label('Nominal')->disabled()->dehydrated(false),
                 DatePicker::make('payment_date')->label('Tanggal Pembayaran')->disabled()->dehydrated(false),
                 TextInput::make('payment_method')->label('Metode')->disabled()->dehydrated(false),
                 TextInput::make('reference_number')->label('Nomor Referensi')->disabled()->dehydrated(false),
@@ -424,8 +425,8 @@ class InvoiceTableActions
                             TextEntry::make('invoice_type')->label('Tipe')->badge(),
                             TextEntry::make('billing_snapshot.company_name')->label('Nama Penerima')->placeholder('-'),
                             TextEntry::make('billing_snapshot.address')->label('Alamat Penerima')->placeholder('-'),
-                            TextEntry::make('billing_snapshot.pic_name')->label('PIC Penerima')->placeholder('-'),
-                            TextEntry::make('billing_snapshot.pic_phone')->label('Nomor PIC Penerima')->placeholder('-'),
+                            TextEntry::make('billing_snapshot.pic_name')->label('Penanggung Jawab Penerima')->placeholder('-'),
+                            TextEntry::make('billing_snapshot.pic_phone')->label('Nomor Penanggung Jawab Penerima')->placeholder('-'),
                             TextEntry::make('subtotal')->label('Subtotal')->money('IDR'),
                             TextEntry::make('discount_total')->label('Diskon')->money('IDR'),
                             TextEntry::make('total')->label('Total')->money('IDR'),
@@ -491,8 +492,8 @@ class InvoiceTableActions
                 ->afterStateUpdated(fn ($state, Set $set) => self::setDraftInvoiceSummary($record, (int) $state, $set)),
             Section::make('Invoice yang Dipilih')->columns(3)->schema([
                 TextInput::make('invoice_number')->label('Nomor Invoice Klien')->disabled()->dehydrated(false),
-                TextInput::make('client_subtotal')->label('Nominal Klien')->prefix('Rp')->disabled()->dehydrated(false),
-                TextInput::make('partner_subtotal')->label('Nominal Invoice Mitra')->prefix('Rp')->disabled()->dehydrated(false)
+                RupiahInput::make('client_subtotal')->label('Nominal Klien')->disabled()->dehydrated(false),
+                RupiahInput::make('partner_subtotal')->label('Nominal Invoice Mitra')->disabled()->dehydrated(false)
                     ->visible(fn (Lead $record): bool => $record->client_type === ClientType::PARTNER),
             ]),
             Section::make('Penerbitan')->schema([

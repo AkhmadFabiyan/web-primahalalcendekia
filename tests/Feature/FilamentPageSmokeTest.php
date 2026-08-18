@@ -50,7 +50,29 @@ class FilamentPageSmokeTest extends TestCase
         $this->actingAs($user)->get('/dashboard/certificates')->assertRedirect('/dashboard/document-sihalal');
     }
 
-    public function test_lead_page_displays_entry_timestamp(): void
+    public function test_dashboard_uses_the_internal_prima_halal_cendekia_brand(): void
+    {
+        Role::findOrCreate('Super Admin');
+        $user = User::factory()->create();
+        $user->assignRole('Super Admin');
+
+        $response = $this->actingAs($user)->get('/dashboard');
+
+        $response
+            ->assertOk()
+            ->assertSee('Prima Halal Cendekia')
+            ->assertSee('images/logo.png')
+            ->assertSee('phc-brand-lockup')
+            ->assertSee('phc-brand-mark')
+            ->assertSee('phc-brand-accent');
+
+        $this->assertMatchesRegularExpression(
+            '/<title>\s*Dasbor\s*-\s*Prima Halal Cendekia\s*<\/title>/',
+            $response->getContent(),
+        );
+    }
+
+    public function test_lead_page_displays_the_compact_business_flow_columns_in_order(): void
     {
         Role::findOrCreate('Marketing');
         $user = User::factory()->create();
@@ -59,7 +81,22 @@ class FilamentPageSmokeTest extends TestCase
         $this->actingAs($user)
             ->get('/dashboard/leads')
             ->assertOk()
-            ->assertSee('Tanggal Masuk');
+            ->assertSeeInOrder([
+                'No.',
+                'Tanggal Masuk',
+                'ID Klien',
+                'Nama Perusahaan',
+                'Layanan',
+                'Tipe Klien',
+                'Tim Marketing',
+                'Formulir Pendaftaran',
+                'Nominal Klien',
+                'Invoice Aktivasi',
+                'Tanggal Pembayaran',
+                'Status Lead',
+            ])
+            ->assertDontSee('ID Calon Klien')
+            ->assertDontSee('Nomor HP Penanggung Jawab');
     }
 
     public function test_authorized_user_can_render_invoice_pdf(): void

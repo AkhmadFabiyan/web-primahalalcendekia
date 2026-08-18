@@ -108,23 +108,23 @@
                             x-on:click.stop="close"
                             wire:click="openMoveDialog('{{ $itemId }}')"
                         >
-                            Move
+                            Pindahkan
                         </x-filament::dropdown.list.item>
                         <x-filament::dropdown.list.item
                             icon="heroicon-o-pencil"
                             x-on:click.stop="close"
                             wire:click="openRenameDialog('{{ $itemId }}')"
                         >
-                            Rename
+                            Ubah Nama
                         </x-filament::dropdown.list.item>
                         <x-filament::dropdown.list.item
                             icon="heroicon-o-trash"
                             color="danger"
                             x-on:click.stop="close"
                             wire:click="deleteItem('{{ $itemId }}')"
-                            wire:confirm="Are you sure you want to delete this item?"
+                            wire:confirm="Yakin ingin menghapus item ini?"
                         >
-                            Delete
+                            Hapus
                         </x-filament::dropdown.list.item>
                     </x-filament::dropdown.list>
                 </x-filament::dropdown>

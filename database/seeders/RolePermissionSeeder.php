@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Permission;
 use App\Models\Role;
 use Illuminate\Database\Seeder;
+use Illuminate\Database\Eloquent\Collection;
 use Spatie\Permission\PermissionRegistrar;
 
 class RolePermissionSeeder extends Seeder
@@ -108,7 +109,7 @@ class RolePermissionSeeder extends Seeder
         }
 
         Role::findByName('Super Admin', 'web')
-            ->syncPermissions(Permission::query()->where('guard_name', 'web')->pluck('name')->all());
+            ->syncPermissions(Permission::query()->where('guard_name', 'web')->get());
 
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
     }
@@ -145,6 +146,18 @@ class RolePermissionSeeder extends Seeder
             'View:DocumentType',
             'View:FileManager',
             'View:FileSystem',
+            'ViewAny:User',
+            'View:User',
+            'Create:User',
+            'Update:User',
+            'Delete:User',
+            'DeleteAny:User',
+            'Restore:User',
+            'RestoreAny:User',
+            'ForceDelete:User',
+            'ForceDeleteAny:User',
+            'Replicate:User',
+            'Reorder:User',
             'Access:OperationalDashboard',
             'Access:ClientPortal',
             'Monitor:Operations',
@@ -165,18 +178,18 @@ class RolePermissionSeeder extends Seeder
             'Manage:GovernmentInvoice',
             'Manage:Certificates',
             'Create:ClientAccount',
+            'Manage:SystemPreference',
         ];
     }
 
     /** @param array<int, string> $permissions
-     * @return array<int, string>
+     * @return Collection<int, Permission>
      */
-    private function existingPermissions(array $permissions): array
+    private function existingPermissions(array $permissions): Collection
     {
         return Permission::query()
             ->where('guard_name', 'web')
             ->whereIn('name', $permissions)
-            ->pluck('name')
-            ->all();
+            ->get();
     }
 }

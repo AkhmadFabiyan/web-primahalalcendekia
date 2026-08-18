@@ -27,7 +27,7 @@ class RejectPaymentService
             $lockedPayment = Payment::query()->lockForUpdate()->findOrFail($payment->id);
 
             if ($lockedPayment->status !== PaymentStatus::PENDING) {
-                throw new \Exception('Payment is already '.$lockedPayment->status->value.' and cannot be rejected.');
+                throw new \Exception('Pembayaran ini sudah diproses dan tidak dapat ditolak kembali.');
             }
 
             $lockedPayment->update([

@@ -91,11 +91,12 @@ Role Klien tidak mengakses subroute Invoice; data Invoice miliknya ditampilkan m
 Halaman terdiri dari:
 
 1. Header
-2. Toolbar
-3. Filter
-4. Invoice Table
-5. Drawer Detail
-6. Form Invoice
+2. Ringkasan
+3. Toolbar
+4. Filter
+5. Invoice Table
+6. Drawer Detail
+7. Form Invoice
 
 ---
 
@@ -104,7 +105,13 @@ Halaman terdiri dari:
 Menampilkan:
 
 - Judul Halaman
-- Total Invoice
+- Deskripsi singkat fungsi workspace
+
+---
+
+# Ringkasan
+
+Menampilkan kartu **Total Penagihan**, **Perlu Diterbitkan**, **Menunggu Pembayaran**, dan **Penagihan Selesai**. Satu Lead/billing workspace dihitung satu kali pada setiap kartu dan Invoice Klien–Mitra tidak menggandakan baris. Ringkasan mengikuti scope Permission dan diperbarui melalui mekanisme realtime bersama tanpa polling widget tersendiri.
 
 ---
 

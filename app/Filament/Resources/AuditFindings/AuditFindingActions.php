@@ -38,16 +38,16 @@ class AuditFindingActions
     public static function assistance(Closure $canActOn): array
     {
         return [
-            Action::make('checklist')->label('Checklist Audit')->icon('heroicon-o-list-bullet')
+            Action::make('checklist')->label('Daftar Pemeriksaan Audit')->icon('heroicon-o-list-bullet')
                 ->visible(fn (Task $record): bool => self::isActiveAssistance($record, $canActOn))
                 ->form([
                     Select::make('stage')->options(self::enumOptions(AuditChecklistStage::cases()))->required(),
-                    TextInput::make('label')->label('Item Checklist')->required(),
+                    TextInput::make('label')->label('Poin Pemeriksaan')->required(),
                     Toggle::make('is_required')->label('Wajib'),
                     Toggle::make('is_completed')->label('Selesai'),
                     Textarea::make('notes')->label('Catatan'),
                 ])
-                ->action(fn (Task $record, array $data) => self::run('Checklist audit tersimpan', fn () => app(SaveAuditChecklistAction::class)->execute(
+                ->action(fn (Task $record, array $data) => self::run('Daftar pemeriksaan audit berhasil disimpan', fn () => app(SaveAuditChecklistAction::class)->execute(
                     $record->project, auth()->user(), AuditChecklistStage::from($data['stage']), $data['label'],
                     (bool) ($data['is_completed'] ?? false), (bool) ($data['is_required'] ?? false), $data['notes'] ?? null,
                 ))),
@@ -90,7 +90,7 @@ class AuditFindingActions
                     $data['corrective_action'],
                 ))),
             Action::make('finish_audit')->label('Selesai')->icon('heroicon-o-check-circle')->color('success')->requiresConfirmation()
-                ->modalDescription('Checklist dan seluruh temuan akan diselesaikan lalu dikirim ke Auditor untuk direview.')
+                ->modalDescription('Daftar pemeriksaan dan seluruh temuan akan diselesaikan, lalu dikirim kepada Auditor untuk diperiksa.')
                 ->visible(fn (Task $record): bool => $record->task_type === TaskType::AUDIT_ASSISTANCE && $canActOn($record)
                     && self::companionStatus($record) === CompanionStatus::AUDIT_IN_PROGRESS->value)
                 ->action(fn (Task $record) => self::run('Audit selesai dan dikirim ke Auditor', fn () => app(FinishAuditAssistanceAction::class)->execute($record->project, auth()->user()))),

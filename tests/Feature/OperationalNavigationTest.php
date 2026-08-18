@@ -20,11 +20,11 @@ class OperationalNavigationTest extends TestCase
     public function test_operational_navigation_follows_the_workflow_order(): void
     {
         $resources = [
-            LeadResource::class => 'Leads',
+            LeadResource::class => 'Calon Klien',
             InvoiceResource::class => 'Penagihan & Pembayaran',
             DocumentSihalalResource::class => 'Dokumen & Sertifikasi',
-            PlottingResource::class => 'Plotting',
-            AuditSchedulingResource::class => 'Booking Jadwal Audit',
+            PlottingResource::class => 'Persiapan Data SIHALAL',
+            AuditSchedulingResource::class => 'Penjadwalan Audit',
             AuditFindingResource::class => 'Temuan Audit',
         ];
 
@@ -43,8 +43,8 @@ class OperationalNavigationTest extends TestCase
     {
         $resources = [
             DocumentSihalalResource::class => 'Dokumen & Sertifikasi',
-            PlottingResource::class => 'Plotting',
-            AuditSchedulingResource::class => 'Booking Jadwal Audit',
+            PlottingResource::class => 'Persiapan Data SIHALAL',
+            AuditSchedulingResource::class => 'Penjadwalan Audit',
             AuditFindingResource::class => 'Temuan Audit',
         ];
 
@@ -60,11 +60,11 @@ class OperationalNavigationTest extends TestCase
         $user = $this->userWithRole('Super Admin');
 
         foreach ([
-            '/dashboard/leads' => 'Leads',
+            '/dashboard/leads' => 'Calon Klien',
             '/dashboard/invoices' => 'Penagihan & Pembayaran',
             '/dashboard/document-sihalal' => 'Dokumen & Sertifikasi',
-            '/dashboard/plotting' => 'Plotting',
-            '/dashboard/audit-scheduling' => 'Booking Jadwal Audit',
+            '/dashboard/plotting' => 'Persiapan Data SIHALAL',
+            '/dashboard/audit-scheduling' => 'Penjadwalan Audit',
             '/dashboard/audit-findings' => 'Temuan Audit',
         ] as $uri => $label) {
             $this->actingAs($user)

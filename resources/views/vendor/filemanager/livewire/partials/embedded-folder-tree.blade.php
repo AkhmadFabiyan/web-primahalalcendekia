@@ -20,7 +20,7 @@
                 <button type="button"
                     x-on:click.stop="$wire.toggleFolder({{ json_encode($folderId) }})"
                     class="flex items-center justify-center w-4 h-4 rounded hover:bg-gray-300 dark:hover:bg-gray-600 shrink-0"
-                    title="Expand/collapse"
+                    title="Buka/tutup folder"
                 >
                     @if($this->isFolderExpanded($folderId))
                         {!! FileManagerIcon::ChevronDown->render('w-3 h-3') !!}
@@ -60,21 +60,21 @@
                         <button type="button"
                             x-on:click.stop="$wire.openCreateSubfolderDialog({{ json_encode($folderId) }})"
                             class="p-0.5 rounded hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
-                            title="Add subfolder"
+                            title="Tambah subfolder"
                         >
                             {!! FileManagerIcon::FolderPlus->render('w-3 h-3') !!}
                         </button>
                         <button type="button"
                             x-on:click.stop="$wire.openRenameDialog({{ json_encode($folderId) }})"
                             class="p-0.5 rounded hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
-                            title="Rename"
+                            title="Ubah nama"
                         >
                             {!! FileManagerIcon::Pencil->render('w-3 h-3') !!}
                         </button>
                         <button type="button"
                             x-on:click.stop="$wire.openMoveDialog({{ json_encode($folderId) }})"
                             class="p-0.5 rounded hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
-                            title="Move"
+                            title="Pindahkan"
                         >
                             {!! FileManagerIcon::ArrowRightCircleMini->render('w-3 h-3') !!}
                         </button>

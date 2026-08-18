@@ -6,12 +6,15 @@ use App\Filament\Pages\Dashboard;
 use App\Models\User;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use Brimham\FilamentBackupMonitor\FilamentBackupMonitorPlugin;
+use Brimham\FilamentBackupMonitor\Pages\BackupRunsPage;
 use CerealKiller97\FilamentBugReports\BugReportsPlugin;
+use CerealKiller97\FilamentBugReports\Filament\Resources\BugReportResource;
 use Devonab\FilamentEasyFooter\EasyFooterPlugin;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationGroup;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\View\PanelsRenderHook;
@@ -36,7 +39,10 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('dashboard')
             ->viteTheme('resources/css/filament/admin/theme.css')
-            ->brandName('PHC System')
+            ->brandName('Prima Halal Cendekia')
+            ->brandLogo(asset('images/logo.png'))
+            ->brandLogoHeight('2.25rem')
+            ->favicon(asset('favicon.ico'))
             ->darkMode(false)
             ->spa()
             ->login()
@@ -89,6 +95,14 @@ class AdminPanelProvider extends PanelProvider
             ->font('Inter')
             ->databaseNotifications()
             ->databaseNotificationsPolling('30s')
+            ->navigationGroups([
+                NavigationGroup::make('Operasional'),
+                NavigationGroup::make('Pemantauan'),
+                NavigationGroup::make('Pengguna & Hak Akses'),
+                NavigationGroup::make('Pengelolaan File'),
+                NavigationGroup::make('Manajemen Sistem'),
+                NavigationGroup::make('Pengaturan'),
+            ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverClusters(in: app_path('Filament/Clusters'), for: 'App\Filament\Clusters')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
@@ -116,22 +130,38 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->plugins([
                 FilamentShieldPlugin::make()
-                    ->navigationGroup('Manajemen User & Akses'),
+                    ->navigationGroup('Pengguna & Hak Akses')
+                    ->navigationLabel('Peran')
+                    ->navigationSort(2),
                 FilamentBackupMonitorPlugin::make(),
                 BugReportsPlugin::make()
                     ->authorizeManagementUsing(fn (User $user): bool => $user->can('Override:Workflow')),
                 EasyFooterPlugin::make()
-                    ->withSentence(new HtmlString('PHC System. All rights reserved. &bull; Version 1.0.0'))
+                    ->withSentence(new HtmlString('PHC System. Hak cipta dilindungi. &bull; Versi 1.0.0'))
                     ->withLoadTime(null, false)
                     ->withBorder(false),
                 FileManagerPlugin::make()
-                    ->fileManagerNavigation(group: 'File Management')
-                    ->fileSystemNavigation(group: 'File Management'),
+                    ->fileManagerNavigation(label: 'Kelola File', sort: 1, group: 'Pengelolaan File')
+                    ->fileManagerSidebarRootLabel('Semua File')
+                    ->fileManagerSidebarHeading('Folder')
+                    ->fileSystemNavigation(label: 'Penyimpanan File', sort: 2, group: 'Pengelolaan File')
+                    ->fileSystemSidebarRootLabel('Semua File')
+                    ->fileSystemSidebarHeading('Folder'),
                 FilamentMobilePresetPlugin::make(),
             ])
+            ->bootUsing(function (): void {
+                BugReportResource::navigationGroup('Pemantauan');
+                BugReportResource::navigationSort(2);
+                BackupRunsPage::navigationGroup('Manajemen Sistem');
+                BackupRunsPage::navigationSort(2);
+            })
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
                 fn (): HtmlString => new HtmlString('<style>@media (max-width: 768px) { footer.fi-footer { display: none !important; } }</style>'),
+            )
+            ->renderHook(
+                PanelsRenderHook::SCRIPTS_AFTER,
+                fn () => view('filament.navigation-badge-realtime'),
             );
     }
 }

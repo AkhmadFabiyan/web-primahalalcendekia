@@ -38,7 +38,7 @@
                     size="xs"
                     color="gray"
                     icon="heroicon-o-arrow-path"
-                    title="Refresh"
+                    title="Muat ulang"
                 />
 
                 {{-- View Mode Toggle --}}
@@ -46,14 +46,14 @@
                     <button type="button"
                         x-on:click="$wire.setViewMode('grid')"
                         class="p-1 rounded {{ $viewMode === 'grid' ? 'bg-white dark:bg-gray-700 shadow-sm' : '' }}"
-                        title="Grid view"
+                        title="Tampilan kartu"
                     >
                         {!! FileManagerIcon::Squares2x2->render('w-3.5 h-3.5') !!}
                     </button>
                     <button type="button"
                         x-on:click="$wire.setViewMode('list')"
                         class="p-1 rounded {{ $viewMode === 'list' ? 'bg-white dark:bg-gray-700 shadow-sm' : '' }}"
-                        title="List view"
+                        title="Tampilan daftar"
                     >
                         {!! FileManagerIcon::ListBullet->render('w-3.5 h-3.5') !!}
                     </button>
@@ -91,7 +91,7 @@
                     {{-- Empty State --}}
                     <div class="flex flex-col items-center justify-center h-full">
                         {!! FileManagerIcon::FolderOpen->render('w-12 h-12 text-gray-400 dark:text-gray-500 mb-3') !!}
-                        <p class="text-sm text-gray-600 dark:text-gray-400">This folder is empty</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">Folder ini masih kosong</p>
                     </div>
                 @else
                     @if($viewMode === 'grid')
@@ -177,14 +177,14 @@
                                 size="sm"
                                 icon="heroicon-o-arrow-down-tray"
                             >
-                                Download
+                                Unduh
                             </x-filament::button>
                         @endif
                     </div>
                     <x-filament::button
                         x-on:click="$dispatch('close-modal', { id: 'embedded-preview-modal-{{ $this->getId() }}' })"
                     >
-                        Close
+                        Tutup
                     </x-filament::button>
                 </div>
             </x-slot>

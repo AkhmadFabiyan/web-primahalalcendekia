@@ -7,11 +7,13 @@ use App\Domain\Documents\Actions\UploadDocumentAction;
 use App\Domain\Workflow\Events\EntryHandoverCompleted;
 use App\Enums\EntryStatus;
 use App\Enums\ProjectStatus;
+use App\Enums\TaskStatus;
 use App\Enums\TaskType;
 use App\Models\Client;
 use App\Models\DocumentType;
 use App\Models\Project;
 use App\Models\ProjectAssignment;
+use App\Models\Task;
 use App\Models\User;
 use App\Models\WorkflowStep;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -152,6 +154,15 @@ class SaveSihalalCredentialActionTest extends TestCase
             'project_id' => $project->id, 'user_id' => $user->id,
             'assignment_role' => 'Admin Perusahaan', 'assigned_by' => $user->id,
             'assigned_at' => now(),
+        ]);
+
+        Task::factory()->create([
+            'project_id' => $project->id,
+            'task_type' => TaskType::DOCUMENT_UPLOAD,
+            'responsible_role' => 'Admin Perusahaan',
+            'status' => TaskStatus::IN_PROGRESS,
+            'assigned_to' => $user->id,
+            'started_at' => now(),
         ]);
     }
 

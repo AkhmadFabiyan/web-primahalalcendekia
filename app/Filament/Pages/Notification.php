@@ -22,6 +22,8 @@ class Notification extends Page
 
     protected static ?string $navigationLabel = 'Pengaturan Notifikasi';
 
+    protected static ?int $navigationSort = 1;
+
     protected string $view = 'filament.pages.system-preference';
 
     public ?array $data = [];

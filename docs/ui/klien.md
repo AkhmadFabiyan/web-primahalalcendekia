@@ -126,8 +126,6 @@ Seluruh informasi lama tetap tersedia melalui pengelompokan tersebut. Pengelompo
 
 Di atas tab terdapat header ringkas yang selalu menampilkan nama perusahaan, nomor dan nama Project, status, kemajuan total, layanan, paket, serta seluruh PIC aktif. Drawer menggunakan lebar desktop `screen-2xl` agar tabel dan subtab dapat dibaca tanpa ruang yang terlalu sempit.
 
-Enam tab utama menggunakan orientasi vertikal dan contained sebagai navigasi tingkat pertama. Subtab di dalam Dokumen, Operasional, Keuangan, dan Riwayat menggunakan orientasi horizontal tanpa container tambahan sebagai navigasi tingkat kedua. Perbedaan orientasi ini wajib dipertahankan agar pengguna dapat langsung membedakan kelompok utama dan isi kelompok. Badge pada navigasi utama boleh menampilkan progress atau jumlah data terkait, tetapi tidak menggantikan label teks.
-
 Setiap kelompok menggunakan pola tampilan yang konsisten: ringkasan kondisi, konten utama, kemudian riwayat atau detail. Tabel digunakan untuk data berulang yang perlu dipindai cepat; kartu/Section digunakan untuk identitas dan ringkasan.
 
 Setiap tab membaca data melalui relasi `project_id`. Tidak ada snapshot Project lain atau data lintas Project pada drawer yang sedang dibuka.
