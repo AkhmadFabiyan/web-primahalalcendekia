@@ -1012,7 +1012,8 @@ class WorkspaceInfolist
                                                         ->label('Bukti Temuan')
                                                         ->required()
                                                         ->maxSize(10240)
-                                                        ->acceptedFileTypes(['application/pdf', 'image/jpeg', 'image/png']),
+                                                        ->acceptedFileTypes(['application/pdf', 'image/jpeg', 'image/png'])
+                                                        ->storeFiles(false),
                                                 ];
                                             })
                                             ->action(function (array $data, $record) {
@@ -1020,10 +1021,9 @@ class WorkspaceInfolist
                                                 if (!$finding) return;
                                                 
                                                 try {
-                                                    $file = is_array($data['evidence']) ? array_values($data['evidence'])[0] : $data['evidence'];
-                                                    $fileUrl = storage_path('app/public/' . $file); 
-                                                    
-                                                    app(\App\Modules\Workflows\Services\AuditExecutionService::class)->attachFindingEvidence($finding, Auth::user(), $fileUrl);
+                                                    $file = \Illuminate\Support\Arr::first(\Illuminate\Support\Arr::wrap($data['evidence']));
+
+                                                    app(\App\Modules\Workflows\Services\AuditExecutionService::class)->attachFindingEvidence($finding, Auth::user(), $file);
                                                     Notification::make()->title('Bukti temuan diunggah')->success()->send();
                                                 } catch (\Exception $e) {
                                                     Notification::make()->title('Gagal')->body($e->getMessage())->danger()->send();
@@ -1456,7 +1456,7 @@ class WorkspaceInfolist
                                         \Filament\Forms\Components\FileUpload::make('proof_file')
                                             ->label('Bukti Pembayaran')
                                             ->required()
-                                            ->preserveFilenames(),
+                                            ->storeFiles(false),
                                     ])
                                     ->action(function (array $data, $record) {
                                         $invoice = \App\Modules\Payments\Models\Invoice::where('project_id', $record->project->id)
@@ -1470,7 +1470,7 @@ class WorkspaceInfolist
                                         if (!$invoice) return;
                                         
                                         try {
-                                            app(\App\Modules\Payments\Services\PaymentService::class)->createPayment($invoice, $data, $data['proof_file'] ?? null);
+                                            app(\App\Modules\Payments\Services\PaymentService::class)->createPayment($invoice, $data, \Illuminate\Support\Arr::first(\Illuminate\Support\Arr::wrap($data['proof_file'] ?? null)));
                                             \Filament\Notifications\Notification::make()->title('Pembayaran berhasil dicatat dan menunggu verifikasi')->success()->send();
                                         } catch (\Exception $e) {
                                             \Filament\Notifications\Notification::make()->title('Gagal')->body($e->getMessage())->danger()->send();

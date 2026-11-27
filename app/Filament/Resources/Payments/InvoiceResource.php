@@ -281,7 +281,7 @@ class InvoiceResource extends Resource
                                 ->required()
                                 ->acceptedFileTypes(['application/pdf', 'image/jpeg', 'image/png'])
                                 ->maxSize(5120) // 5MB limit
-                                ->preserveFilenames(),
+                                ->storeFiles(false), // file temp langsung dipindah medialibrary, tanpa salin dua kali
                             Textarea::make('notes')
                                 ->label('Catatan')
                                 ->nullable()
@@ -292,21 +292,7 @@ class InvoiceResource extends Resource
                         try {
                             $service = app(PaymentService::class);
                             
-                            $proofFile = null;
-                            if (isset($data['proof'])) {
-                                // Since FileUpload stores it in temp directory before we move it
-                                // For Spatie Media Library, we get the file path.
-                                // Filament FileUpload component returns file path relative to disk or an array
-                                // With simple setup, it's string (path). We should pass the path to service.
-                                $proofFile = storage_path('app/public/' . $data['proof']); 
-                                // Actually Filament temp files might be different, 
-                                // Wait, Filament uses temporary upload. Usually it's handled by Filament automatically,
-                                // but when creating manually, we might need to be careful.
-                                // It's better to let Spatie Media plugin handle it if we use Filament's Spatie plugin,
-                                // but since we don't have SpatieMediaLibraryFileUpload imported, we use basic FileUpload.
-                                // Basic FileUpload uploads to public disk by default.
-                                // We can pass the path.
-                            }
+                            $proofFile = \Illuminate\Support\Arr::first(\Illuminate\Support\Arr::wrap($data['proof'] ?? null));
 
                             $service->createPayment($record, $data, $proofFile);
 

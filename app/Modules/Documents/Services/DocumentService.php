@@ -231,6 +231,7 @@ class DocumentService
         $requirements = ProjectDocumentRequirement::where('project_id', $project->id)->get();
         $activeDocuments = Document::where('project_id', $project->id)
             ->where('status', DocumentRecordStatus::UPLOADED->value)
+            ->with('media') // hasMedia() di loop jadi tanpa query per dokumen
             ->get();
 
         $isComplete = true;
