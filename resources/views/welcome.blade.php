@@ -6,6 +6,7 @@
 
         <title>{{ config('app.name', 'Laravel') }}</title>
         @include('partials.favicons')
+        @include('partials.og')
 
         @fonts
 

@@ -69,7 +69,7 @@ class AdminPanelProvider extends PanelProvider
             ->globalSearchKeyBindings(['command+k', 'ctrl+k'])
             ->globalSearchFieldKeyBindingSuffix()
             ->renderHook(\Filament\View\PanelsRenderHook::BODY_END, fn () => view('filament.fast-progress'))
-            ->renderHook(\Filament\View\PanelsRenderHook::HEAD_END, fn () => view('partials.favicons'))
+            ->renderHook(\Filament\View\PanelsRenderHook::HEAD_END, fn () => view('partials.favicons').view('partials.og'))
             ->globalSearchDebounce('750ms')
             ->middleware([
                 EncryptCookies::class,
