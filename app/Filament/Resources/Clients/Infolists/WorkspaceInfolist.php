@@ -1958,7 +1958,21 @@ class WorkspaceInfolist
                                         TextEntry::make('project.certificate.created_at')
                                             ->label('Waktu Penerbitan')
                                             ->dateTime('d M Y H:i'),
-                                            
+                                        TextEntry::make('project.certificate.delivery_status')
+                                            ->label('Status Pengiriman')
+                                            ->badge(),
+                                        TextEntry::make('project.certificate.delivery_updated_at')
+                                            ->label('Pengiriman Diperbarui')
+                                            ->dateTime('d M Y H:i')
+                                            ->default('-'),
+                                        TextEntry::make('project.certificate.courier')
+                                            ->label('Kurir')
+                                            ->default('-'),
+                                        TextEntry::make('project.certificate.tracking_number')
+                                            ->label('Nomor Resi')
+                                            ->default('-')
+                                            ->copyable(),
+
                                         \Filament\Infolists\Components\Actions::make([
                                             \Filament\Infolists\Components\Actions\Action::make('lihat_sertifikat')
                                                 ->label('Lihat Sertifikat')
@@ -1982,6 +1996,60 @@ class WorkspaceInfolist
                                                 ->action(function ($record) {
                                                     $media = $record->project->certificate->getFirstMedia('certificate');
                                                     return response()->download($media->getPath(), $media->file_name);
+                                                }),
+
+                                            \Filament\Infolists\Components\Actions\Action::make('perbarui_pengiriman')
+                                                ->label('Perbarui Pengiriman')
+                                                ->icon('heroicon-o-truck')
+                                                ->color('warning')
+                                                ->visible(function ($record) {
+                                                    $certificate = $record->project?->certificate;
+                                                    $user = \Illuminate\Support\Facades\Auth::user();
+
+                                                    return $certificate
+                                                        && $certificate->delivery_status !== \App\Modules\Projects\Enums\CertificateDeliveryStatus::DELIVERED
+                                                        && $record->project->status !== \App\Modules\Projects\Enums\ProjectStatus::CANCELLED
+                                                        && $user?->hasAnyRole(['Super Admin', 'Admin Perusahaan']);
+                                                })
+                                                ->fillForm(fn ($record) => [
+                                                    'delivery_status' => $record->project->certificate->delivery_status->value,
+                                                    'courier' => $record->project->certificate->courier,
+                                                    'tracking_number' => $record->project->certificate->tracking_number,
+                                                ])
+                                                ->form([
+                                                    \Filament\Forms\Components\Select::make('delivery_status')
+                                                        ->label('Status Pengiriman')
+                                                        ->options(\App\Modules\Projects\Enums\CertificateDeliveryStatus::class)
+                                                        ->required()
+                                                        ->live(),
+                                                    \Filament\Forms\Components\TextInput::make('courier')
+                                                        ->label('Kurir')
+                                                        ->maxLength(100)
+                                                        ->required(fn ($get) => in_array($get('delivery_status'), ['SHIPPING', 'DELIVERED'])),
+                                                    \Filament\Forms\Components\TextInput::make('tracking_number')
+                                                        ->label('Nomor Resi')
+                                                        ->maxLength(100)
+                                                        ->required(fn ($get) => in_array($get('delivery_status'), ['SHIPPING', 'DELIVERED'])),
+                                                ])
+                                                ->action(function (array $data, $record) {
+                                                    try {
+                                                        app(\App\Modules\Projects\Services\CertificateService::class)->updateDelivery(
+                                                            $record->project->certificate,
+                                                            $data,
+                                                            \Illuminate\Support\Facades\Auth::user()
+                                                        );
+
+                                                        \Filament\Notifications\Notification::make()
+                                                            ->title('Status Pengiriman Diperbarui')
+                                                            ->success()
+                                                            ->send();
+                                                    } catch (\Exception $e) {
+                                                        \Filament\Notifications\Notification::make()
+                                                            ->title('Gagal Memperbarui Pengiriman')
+                                                            ->body($e->getMessage())
+                                                            ->danger()
+                                                            ->send();
+                                                    }
                                                 }),
                                         ])->columnSpanFull(),
                                     ])

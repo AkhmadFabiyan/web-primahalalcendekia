@@ -5,6 +5,7 @@ namespace App\Modules\Projects\Services;
 use App\Models\User;
 use App\Modules\Projects\Models\Project;
 use App\Modules\Projects\Models\Certificate;
+use App\Modules\Projects\Enums\CertificateDeliveryStatus;
 use App\Modules\Projects\Enums\ProjectStatus;
 use App\Modules\Workflows\Models\WorkflowStep;
 use App\Modules\Workflows\Enums\WorkflowStatus;
@@ -118,6 +119,54 @@ class CertificateService
             
             // Periksa apakah Project bisa langsung COMPLETED atau butuh pelunasan komersial
             app(\App\Modules\Projects\Services\ProjectCompletionService::class)->checkCompletion($project);
+
+            return $certificate;
+        });
+    }
+
+    public function updateDelivery(Certificate $certificate, array $data, User $actor): Certificate
+    {
+        return DB::transaction(function () use ($certificate, $data, $actor) {
+            $certificate = Certificate::where('id', $certificate->id)->lockForUpdate()->firstOrFail();
+            $from = $certificate->delivery_status;
+            $to = CertificateDeliveryStatus::from($data['delivery_status']);
+
+            if ($certificate->project?->status === ProjectStatus::CANCELLED) {
+                throw new Exception("Pengiriman tidak dapat diubah karena Project telah Dibatalkan.");
+            }
+
+            if ($to->order() < $from->order()) {
+                throw new Exception("Status pengiriman tidak boleh mundur dari {$from->getLabel()} ke {$to->getLabel()}.");
+            }
+
+            $courier = trim((string) ($data['courier'] ?? '')) ?: $certificate->courier;
+            $tracking = trim((string) ($data['tracking_number'] ?? '')) ?: $certificate->tracking_number;
+
+            if ($to->order() >= CertificateDeliveryStatus::SHIPPING->order() && (!$courier || !$tracking)) {
+                throw new Exception("Kurir dan Nomor Resi wajib diisi saat sertifikat dikirim.");
+            }
+
+            $certificate->update([
+                'delivery_status' => $to,
+                'courier' => $courier,
+                'tracking_number' => $tracking,
+                'delivery_updated_at' => now(),
+            ]);
+
+            activity()
+                ->useLog('projects')
+                ->performedOn($certificate->project)
+                ->causedBy($actor)
+                ->event('certificate_delivery_updated')
+                ->tap(function ($activity) use ($certificate) {
+                    $activity->project_id = $certificate->project_id;
+                    $activity->is_client_visible = true;
+                })
+                ->withProperties([
+                    'old' => ['delivery_status' => $from->value],
+                    'attributes' => ['delivery_status' => $to->value, 'courier' => $courier, 'tracking_number' => $tracking],
+                ])
+                ->log("Status pengiriman sertifikat menjadi {$to->getLabel()}.");
 
             return $certificate;
         });

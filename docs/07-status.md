@@ -216,6 +216,19 @@ Status dipilih manual oleh Auditor yang ditugaskan. Empat milestone pasca-audit 
 | `WAITING_UPLOAD` | Menunggu Upload | Menunggu Admin Perusahaan |
 | `ISSUED` | Terbit | Sertifikat tersedia |
 
+### Status Pengiriman Sertifikat
+
+Disimpan di `certificates.delivery_status`. Status hanya boleh maju, tetapi boleh melewati tahap (misalnya tanpa pigura). Kurir dan Nomor Resi wajib sejak `SHIPPING`. Tetap dapat diubah saat Project Selesai, tetapi tidak saat Project Dibatalkan.
+
+| Kode Enum | Label UI | Keterangan |
+|----------|----------|----------------|
+| `NOT_PROCESSED` | Belum Diproses | Default saat sertifikat terbit |
+| `PRINTED` | Sudah Dicetak | Sertifikat fisik sudah dicetak |
+| `FRAMED` | Sudah Dipigura | Sudah dipasang pigura (boleh dilewati) |
+| `PACKED` | Sudah Dipacking | Sudah dikemas, siap dikirim |
+| `SHIPPING` | Sedang Dikirim | Sudah diserahkan ke kurir |
+| `DELIVERED` | Diterima | Sudah diterima klien |
+
 ---
 
 ## Modul Pembayaran
