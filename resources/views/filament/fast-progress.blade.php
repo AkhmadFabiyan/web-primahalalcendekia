@@ -1,13 +1,13 @@
 {{-- Progress "terasa cepat": naik cepat ke ~90%, lalu menunggu sampai upload/simpan benar-benar selesai.
-     1) Garis di atas layar untuk upload & simpan. 2) Isian ungu di dalam kotak file FilePond saat upload. --}}
+     1) Garis di atas layar untuk upload & simpan. 2) Isian warna tema (kuning) di dalam kotak file FilePond saat upload. --}}
 <style>
     #phc-fast-progress { position: fixed; top: 0; left: 0; z-index: 99999; height: 4px; width: 0; opacity: 0; pointer-events: none;
-        background: linear-gradient(90deg, #a855f7, #6d28d9); box-shadow: 0 0 10px #8b5cf6, 0 0 4px #8b5cf6;
+        background: linear-gradient(90deg, var(--primary-400), var(--primary-600)); box-shadow: 0 0 10px var(--primary-500), 0 0 4px var(--primary-500);
         transition: width .2s ease-out, opacity .3s; }
     .phc-fp-busy .filepond--file-status-main,
     .phc-fp-busy .filepond--progress-indicator { visibility: hidden; }
     .phc-fp-fill { position: absolute; inset: 0 auto 0 0; width: 0; pointer-events: none; border-radius: inherit;
-        background: rgba(139, 92, 246, .55); transition: width .15s linear; }
+        background: color-mix(in oklab, var(--primary-500) 55%, transparent); transition: width .15s linear; }
     .phc-fp-label { font-size: .75em; font-weight: 600; line-height: 1.2; }
 </style>
 <div id="phc-fast-progress" aria-hidden="true"></div>
